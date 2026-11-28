@@ -42,7 +42,7 @@ export default function TermsPage() {
       <h2>The website account</h2>
       <p>
         You need an account on this website to download the APK. You can sign
-        in with Google or with an email link. You must use an email address
+        in with Google or with your email address and password. You must use an email address
         you control. You are responsible for keeping access to that inbox or
         Google account. We may close an account that is used to attack the
         site, scrape it, or interfere with other people.

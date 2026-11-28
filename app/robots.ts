@@ -1,7 +1,7 @@
-import { getSiteUrl } from "@/lib/env";
+import { getIndexableOrigin } from "@/lib/env";
 import type { MetadataRoute } from "next";
 
-const privatePaths = ["/account", "/download", "/login", "/api/", "/auth/"];
+const privatePaths = ["/account", "/download", "/api/", "/auth/"];
 
 const agentCrawlers = [
   "GPTBot",
@@ -21,6 +21,7 @@ const agentCrawlers = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  const origin = getIndexableOrigin();
   const rule = {
     allow: ["/", "/llms.txt"],
     disallow: privatePaths,
@@ -31,6 +32,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", ...rule },
       ...agentCrawlers.map((userAgent) => ({ userAgent, ...rule })),
     ],
-    sitemap: `${getSiteUrl()}/sitemap.xml`,
+    sitemap: origin ? `${origin}/sitemap.xml` : undefined,
   };
 }

@@ -1,4 +1,4 @@
-import { getSiteUrl } from "@/lib/env";
+import { getIndexableOrigin, getSiteUrl } from "@/lib/env";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "BitVault — passwords with nowhere to leak",
+    default: "BitVault — Offline password manager for Android",
     template: "%s — BitVault",
   },
   description,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "BitVault — passwords with nowhere to leak",
+    title: "BitVault — Offline password manager for Android",
     description,
     siteName: "BitVault",
     type: "website",
@@ -68,11 +68,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BitVault — passwords with nowhere to leak",
+    title: "BitVault — Offline password manager for Android",
     description,
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
+  robots: getIndexableOrigin() ? undefined : { index: false },
 };
 
 export default function RootLayout({

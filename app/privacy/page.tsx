@@ -39,9 +39,9 @@ export default function PrivacyPage() {
         <li>
           <strong>Account.</strong> If you continue with Google, we receive the
           identifiers Supabase returns for that sign-in, including your email
-          address. If you use an email link, we store that email address and
-          send the link through Supabase. We do not ask for a password on this
-          website.
+          address. If you register with email, we use Supabase to create
+          your website account with your email address and password.
+          Your Android vault uses a separate master password.
         </li>
         <li>
           <strong>Session.</strong> A signed-in visit uses cookies that keep

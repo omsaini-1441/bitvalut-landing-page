@@ -1,23 +1,8 @@
-import { getSiteUrl } from "@/lib/env";
+import { getIndexableOrigin } from "@/lib/env";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = getSiteUrl();
-  const lastModified = new Date("2026-10-12");
-
-  return [
-    { url: base, lastModified, changeFrequency: "weekly", priority: 1 },
-    {
-      url: `${base}/privacy`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${base}/terms`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-  ];
+  const origin = getIndexableOrigin();
+  if (!origin) return [];
+  return ["/", "/privacy", "/terms"].map((path) => ({ url: new URL(path, origin).href }));
 }

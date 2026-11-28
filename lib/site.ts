@@ -4,5 +4,5 @@ export const site = {
   packageId: "com.bonfire.vault",
   contactUrl: "https://github.com/omsaini-1441/bitvalut-landing-page/issues",
   contactLabel: "BitVault on GitHub",
-  policiesUpdated: "12 October 2026",
+  policiesUpdated: "28 November 2026",
 } as const;
