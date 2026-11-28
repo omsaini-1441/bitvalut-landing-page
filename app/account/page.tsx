@@ -16,7 +16,7 @@ export default async function AccountPage() {
   const userResult = supabase ? await supabase.auth.getUser() : null;
   const user = userResult?.data.user ?? null;
 
-  if (supabase && !user) redirect("/login?next=/account");
+  if (!user) redirect("/login?next=/account");
 
   const { data: storedKey } =
     supabase && user

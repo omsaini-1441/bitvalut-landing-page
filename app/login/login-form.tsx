@@ -1,6 +1,5 @@
 "use client";
 
-import { createConfirmedAccount } from "./actions";
 import { createClient } from "@/lib/supabase/client";
 import { FormEvent, useState } from "react";
 
@@ -64,19 +63,24 @@ export default function LoginForm({
     if (!supabase) return;
     setStatus("loading");
     setMessage("");
-    const created = await createConfirmedAccount(email, password);
-    if (!created.ok) {
+    if (password.length < 8 || new TextEncoder().encode(password).length > 72) {
       setStatus("error");
-      setMessage(created.message);
+      setMessage("Use a password of at least 8 characters and at most 72 bytes.");
       return;
     }
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
+      options: { emailRedirectTo: callbackUrl() },
     });
     if (error) {
       setStatus("error");
-      setMessage("The account was created, but sign-in did not finish. Try Sign in.");
+      setMessage("Account creation could not be completed. Try signing in or try again later.");
+      return;
+    }
+    if (!data.session) {
+      setStatus("idle");
+      setMessage("Check your inbox for a confirmation link, or sign in if you already have an account.");
       return;
     }
     window.location.assign(nextPath);
@@ -143,7 +147,8 @@ export default function LoginForm({
           </button>
         </div>
         <p className="auth-footnote">
-          No email is sent. The password is what opens this website account.
+          When you create an account, you may need to confirm your email
+          before signing in with your password.
         </p>
       </form>
       {message ? (

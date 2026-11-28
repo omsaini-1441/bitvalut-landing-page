@@ -1,6 +1,7 @@
 import { SiteFooter } from "@/components/site-footer";
 import LoginForm from "./login-form";
 import { getPublicSupabaseConfig } from "@/lib/env";
+import { accountDestination } from "@/lib/auth-redirect";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -12,19 +13,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function safeNext(value: string | undefined) {
-  return value?.startsWith("/") && !value.startsWith("//")
-    ? value
-    : "/account";
-}
-
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string; error?: string; detail?: string }>;
+  searchParams: Promise<{ next?: string; error?: string }>;
 }) {
   const params = await searchParams;
-  const nextPath = safeNext(params.next);
+  const nextPath = accountDestination(params.next);
 
   return (
     <div className="document-shell">
@@ -37,8 +32,8 @@ export default async function LoginPage({
           <span className="document-serial">Access document · BV-FREE</span>
           <h1>Claim your free copy.</h1>
           <p>
-            Sign in with a password before downloading BitVault. No inbox
-            check is required. Your account records the download and gives you
+            Sign in with Google or your email and password to download BitVault.
+            Your account records the download and gives you
             an optional place to protect your recovery key. It does not sync
             or contain your Android vault.
           </p>
@@ -52,8 +47,7 @@ export default async function LoginPage({
           <p className="claim-label">Verify access</p>
           {params.error ? (
             <p className="auth-message auth-message-error">
-              {params.detail ||
-                "Sign-in could not be completed. Please try again."}
+              Sign-in could not be completed. Please try again.
             </p>
           ) : null}
           <LoginForm

@@ -52,12 +52,17 @@ export default function RecoveryManager({
   async function readKeyFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
+    setKeyText("");
+    if (file.size > 4096) {
+      setFileNote("That file is too large to contain a supported recovery key.");
+      return;
+    }
     const text = (await file.text()).trim();
-    if (text.length < 16) {
+    if (text.length < 16 || text.length > 512) {
       setFileNote("That file does not contain a recovery key.");
       return;
     }
-    setKeyText(text.slice(0, 512));
+    setKeyText(text);
     setFileNote(file.name);
   }
 

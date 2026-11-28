@@ -90,10 +90,16 @@ export async function revealRecoveryKey(
   if (!context) {
     return { status: "error", message: "Sign in again to reveal your key." };
   }
-  const signedInAt = context.user.last_sign_in_at
-    ? new Date(context.user.last_sign_in_at).getTime()
-    : 0;
-  if (Date.now() - signedInAt > 10 * 60 * 1000) {
+  const { data: verified } = await context.supabase.auth.getClaims();
+  const claims = verified?.claims;
+  const now = Math.floor(Date.now() / 1000);
+  const recentlyAuthenticated = claims?.sub === context.user.id && claims.amr?.some(
+    (entry) => typeof entry === "object" && entry !== null &&
+      ["oauth", "password", "otp"].includes(entry.method) &&
+      Number.isSafeInteger(entry.timestamp) &&
+      entry.timestamp <= now && now - entry.timestamp <= 600,
+  );
+  if (!recentlyAuthenticated) {
     return {
       status: "error",
       message: "For safety, sign out and sign in again before revealing the key.",
