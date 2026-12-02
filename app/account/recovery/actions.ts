@@ -1,8 +1,13 @@
 "use server";
 
 import {
+  hasRecentSignIn,
+  recentSignInMessage,
+} from "@/lib/auth/recent-sign-in";
+import {
   decryptRecoveryKey,
   encryptRecoveryKey,
+  normalizeRecoveryKey,
   type RecoveryKeyEnvelope,
 } from "@/lib/crypto/recovery-key";
 import { getServerConfig } from "@/lib/env.server";
@@ -22,7 +27,17 @@ async function authenticatedContext() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  return user ? { supabase, serverConfig, user } : null;
+  if (!user) return null;
+  return {
+    supabase,
+    serverConfig,
+    user,
+    recent: hasRecentSignIn(user.last_sign_in_at),
+  };
+}
+
+function staleSignIn(): RecoveryActionState {
+  return { status: "error", message: recentSignInMessage };
 }
 
 export async function saveRecoveryKey(
@@ -34,9 +49,11 @@ export async function saveRecoveryKey(
     return { status: "error", message: "Sign in again before saving your key." };
   }
 
-  const recoveryKey = String(formData.get("recoveryKey") ?? "").trim();
+  if (!context.recent) return staleSignIn();
+
+  const recoveryKey = normalizeRecoveryKey(String(formData.get("recoveryKey") ?? ""));
   const confirmation = String(formData.get("confirmation") ?? "");
-  if (recoveryKey.length < 16 || recoveryKey.length > 512) {
+  if (!recoveryKey) {
     return {
       status: "error",
       message: "Enter the complete recovery key shown by BitVault.",
@@ -90,21 +107,7 @@ export async function revealRecoveryKey(
   if (!context) {
     return { status: "error", message: "Sign in again to reveal your key." };
   }
-  const { data: verified } = await context.supabase.auth.getClaims();
-  const claims = verified?.claims;
-  const now = Math.floor(Date.now() / 1000);
-  const recentlyAuthenticated = claims?.sub === context.user.id && claims.amr?.some(
-    (entry) => typeof entry === "object" && entry !== null &&
-      ["oauth", "password", "otp"].includes(entry.method) &&
-      Number.isSafeInteger(entry.timestamp) &&
-      entry.timestamp <= now && now - entry.timestamp <= 600,
-  );
-  if (!recentlyAuthenticated) {
-    return {
-      status: "error",
-      message: "For safety, sign out and sign in again before revealing the key.",
-    };
-  }
+  if (!context.recent) return staleSignIn();
 
   const { data, error } = await context.supabase
     .from("recovery_keys")
@@ -152,6 +155,7 @@ export async function deleteRecoveryKey(
   if (!context) {
     return { status: "error", message: "Sign in again before deleting." };
   }
+  if (!context.recent) return staleSignIn();
   if (String(formData.get("confirmation") ?? "") !== "DELETE") {
     return {
       status: "error",

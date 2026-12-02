@@ -24,10 +24,12 @@ function Status({ state }: { state: RecoveryActionState }) {
 export default function RecoveryManager({
   hasKey,
   updatedAt,
+  integrity,
   configured,
 }: {
   hasKey: boolean;
   updatedAt: string | null;
+  integrity: "ok" | "failed" | null;
   configured: boolean;
 }) {
   const [mode, setMode] = useState<"status" | "save" | "delete">(
@@ -69,8 +71,7 @@ export default function RecoveryManager({
   if (!configured) {
     return (
       <div className="auth-message auth-message-error">
-        Recovery storage is waiting for Supabase and server encryption
-        configuration.
+        Recovery-key storage is temporarily unavailable. Please try again later.
       </div>
     );
   }
@@ -168,7 +169,13 @@ export default function RecoveryManager({
     <div className="recovery-status">
       <div className="key-status-line">
         <span>Stored state</span>
-        <strong>Encrypted envelope verified</strong>
+        <strong>
+          {integrity === "ok"
+            ? "Encrypted copy checks out"
+            : integrity === "failed"
+              ? "Saved copy failed its integrity check"
+              : "Encrypted copy saved"}
+        </strong>
       </div>
       <div className="key-status-line">
         <span>Last updated</span>
@@ -181,7 +188,12 @@ export default function RecoveryManager({
             : "Just now"}
         </strong>
       </div>
-      {revealState.recoveryKey ? (
+      {integrity === "failed" ? (
+        <p className="auth-message auth-message-error">
+          This account cannot open the saved copy. Replace it with the key
+          from the phone, or delete it.
+        </p>
+      ) : revealState.recoveryKey ? (
         <div className="revealed-key">
           <span>Recovery key</span>
           <code>{revealState.recoveryKey}</code>
@@ -202,6 +214,9 @@ export default function RecoveryManager({
           <button className="button button-primary" disabled={revealing}>
             {revealing ? "Checking…" : "Reveal saved key"}
           </button>
+          <p className="auth-footnote">
+            Reveal stays available for 10 minutes after you sign in.
+          </p>
         </form>
       )}
       <Status state={revealState} />

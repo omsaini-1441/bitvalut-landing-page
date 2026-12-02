@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "dotenv -e .env -e .env.local -- next dev",
     "build": "dotenv -e .env -e .env.local -- next build",
-    "start": "dotenv -e .env -e .env.local -- next start"
+    "start": "dotenv -e .env -e .env.local -- next start",
+    "check:recovery": "node --experimental-strip-types --test lib/crypto/recovery-key.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -1,9 +1,11 @@
 import { SiteFooter } from "@/components/site-footer";
 import LoginForm from "./login-form";
-import { getPublicSupabaseConfig } from "@/lib/env";
 import { accountDestination } from "@/lib/auth-redirect";
+import { getPublicSupabaseConfig } from "@/lib/env";
+import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -20,6 +22,9 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const nextPath = accountDestination(params.next);
+  const supabase = await createClient();
+  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  if (user) redirect(nextPath);
 
   return (
     <div className="document-shell">

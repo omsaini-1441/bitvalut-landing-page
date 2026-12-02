@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
       { source: "/account", headers: noindex },
       { source: "/download", headers: noindex },
       { source: "/login", headers: noindex },
+      { source: "/login/reset", headers: noindex },
       { source: "/api/:path*", headers: noindex },
       { source: "/auth/:path*", headers: noindex },
     ];

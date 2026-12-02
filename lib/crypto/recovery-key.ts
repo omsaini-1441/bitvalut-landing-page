@@ -7,6 +7,7 @@ import {
 const ALGORITHM = "aes-256-gcm";
 const IV_LENGTH = 12;
 const TAG_LENGTH = 16;
+const KEY_LENGTH = 32;
 
 export type RecoveryKeyEnvelope = {
   ciphertext: string;
@@ -18,12 +19,26 @@ export type RecoveryKeyEnvelope = {
   keyVersion: number;
 };
 
+export function normalizeRecoveryKey(value: string) {
+  const recoveryKey = value.trim();
+  if (recoveryKey.length < 16 || recoveryKey.length > 512) return null;
+  if (/[\u0000-\u001F\u007F]/.test(recoveryKey)) return null;
+  return recoveryKey;
+}
+
 function encode(value: Buffer) {
   return value.toString("base64");
 }
 
-function decode(value: string) {
-  return Buffer.from(value, "base64");
+function decode(value: string, expectedLength?: number) {
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(value) || value.length % 4 !== 0) {
+    throw new Error("Invalid encoding.");
+  }
+  const decoded = Buffer.from(value, "base64");
+  if (expectedLength !== undefined && decoded.length !== expectedLength) {
+    throw new Error("Invalid field length.");
+  }
+  return decoded;
 }
 
 function encrypt(value: Buffer, key: Buffer) {
@@ -44,10 +59,7 @@ function decrypt(ciphertext: Buffer, iv: Buffer, tag: Buffer, key: Buffer) {
 }
 
 export function parseKek(encodedKey: string) {
-  const key = decode(encodedKey);
-  if (key.length !== 32) {
-    throw new Error("RECOVERY_KEY_KEK must be a base64-encoded 32-byte key.");
-  }
+  const key = decode(encodedKey, KEY_LENGTH);
   return key;
 }
 
@@ -55,43 +67,56 @@ export function encryptRecoveryKey(
   recoveryKey: string,
   encodedKek: string,
 ): RecoveryKeyEnvelope {
-  const kek = parseKek(encodedKek);
-  const dataKey = randomBytes(32);
-  const encryptedValue = encrypt(Buffer.from(recoveryKey, "utf8"), dataKey);
-  const encryptedDataKey = encrypt(dataKey, kek);
-  dataKey.fill(0);
+  const normalized = normalizeRecoveryKey(recoveryKey);
+  if (!normalized) throw new Error("Recovery key is not in a supported form.");
 
-  return {
-    ciphertext: encode(encryptedValue.ciphertext),
-    dataIv: encode(encryptedValue.iv),
-    dataTag: encode(encryptedValue.tag),
-    wrappedKey: encode(encryptedDataKey.ciphertext),
-    keyIv: encode(encryptedDataKey.iv),
-    keyTag: encode(encryptedDataKey.tag),
-    keyVersion: 1,
-  };
+  const kek = parseKek(encodedKek);
+  const dataKey = randomBytes(KEY_LENGTH);
+  try {
+    const encryptedValue = encrypt(Buffer.from(normalized, "utf8"), dataKey);
+    const encryptedDataKey = encrypt(dataKey, kek);
+    return {
+      ciphertext: encode(encryptedValue.ciphertext),
+      dataIv: encode(encryptedValue.iv),
+      dataTag: encode(encryptedValue.tag),
+      wrappedKey: encode(encryptedDataKey.ciphertext),
+      keyIv: encode(encryptedDataKey.iv),
+      keyTag: encode(encryptedDataKey.tag),
+      keyVersion: 1,
+    };
+  } finally {
+    dataKey.fill(0);
+    kek.fill(0);
+  }
 }
 
 export function decryptRecoveryKey(
   envelope: RecoveryKeyEnvelope,
   encodedKek: string,
 ) {
+  if (envelope.keyVersion !== 1) throw new Error("Unsupported key version.");
   const kek = parseKek(encodedKek);
-  const dataKey = decrypt(
-    decode(envelope.wrappedKey),
-    decode(envelope.keyIv),
-    decode(envelope.keyTag),
-    kek,
-  );
-
+  let dataKey: Buffer | null = null;
   try {
-    return decrypt(
+    dataKey = decrypt(
+      decode(envelope.wrappedKey, KEY_LENGTH),
+      decode(envelope.keyIv, IV_LENGTH),
+      decode(envelope.keyTag, TAG_LENGTH),
+      kek,
+    );
+    if (dataKey.length !== KEY_LENGTH) throw new Error("Invalid data key.");
+    const recoveryKey = decrypt(
       decode(envelope.ciphertext),
-      decode(envelope.dataIv),
-      decode(envelope.dataTag),
+      decode(envelope.dataIv, IV_LENGTH),
+      decode(envelope.dataTag, TAG_LENGTH),
       dataKey,
     ).toString("utf8");
+    if (!normalizeRecoveryKey(recoveryKey)) {
+      throw new Error("Decrypted value is not a recovery key.");
+    }
+    return recoveryKey;
   } finally {
-    dataKey.fill(0);
+    kek.fill(0);
+    dataKey?.fill(0);
   }
 }

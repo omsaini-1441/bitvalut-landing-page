@@ -1,5 +1,6 @@
 "use client";
 
+import { passwordError } from "@/lib/auth/password";
 import { createClient } from "@/lib/supabase/client";
 import { FormEvent, useState } from "react";
 
@@ -12,13 +13,15 @@ export default function LoginForm({
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"password" | "forgot">("password");
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const callbackUrl = () => {
-    document.cookie = `bv-next=${encodeURIComponent(nextPath)}; Path=/; Max-Age=600; SameSite=Lax`;
+  function rememberDestination(path: string) {
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `bv-next=${encodeURIComponent(path)}; Path=/; Max-Age=3600; SameSite=Lax${secure}`;
     return `${window.location.origin}/auth/callback`;
-  };
+  }
 
   async function signInWithGoogle() {
     const supabase = createClient();
@@ -28,7 +31,7 @@ export default function LoginForm({
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: callbackUrl(),
+        redirectTo: rememberDestination(nextPath),
         skipBrowserRedirect: true,
       },
     });
@@ -46,13 +49,17 @@ export default function LoginForm({
     if (!supabase) return;
     setStatus("loading");
     setMessage("");
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
       password,
     });
-    if (error) {
+    if (error || !data.session) {
       setStatus("error");
-      setMessage("That email and password did not match an account.");
+      setMessage(
+        error?.code === "email_not_confirmed"
+          ? "Confirm the link in your inbox, then sign in with your password."
+          : "That email and password did not match an account.",
+      );
       return;
     }
     window.location.assign(nextPath);
@@ -63,15 +70,16 @@ export default function LoginForm({
     if (!supabase) return;
     setStatus("loading");
     setMessage("");
-    if (password.length < 8 || new TextEncoder().encode(password).length > 72) {
+    const rejected = passwordError(password);
+    if (rejected) {
       setStatus("error");
-      setMessage("Use a password of at least 8 characters and at most 72 bytes.");
+      setMessage(rejected);
       return;
     }
     const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
+      email: email.trim().toLowerCase(),
       password,
-      options: { emailRedirectTo: callbackUrl() },
+      options: { emailRedirectTo: rememberDestination(nextPath) },
     });
     if (error) {
       setStatus("error");
@@ -86,11 +94,70 @@ export default function LoginForm({
     window.location.assign(nextPath);
   }
 
+  async function sendResetLink(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const supabase = createClient();
+    if (!supabase) return;
+    setStatus("loading");
+    setMessage("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      redirectTo: rememberDestination("/login/reset"),
+    });
+    if (error) {
+      setStatus("error");
+      setMessage("The reset link could not be sent. Wait a moment and try again.");
+      return;
+    }
+    setStatus("idle");
+    setMessage("If that email has an account, a reset link is on the way. Open it in this browser.");
+  }
+
   if (!configured) {
     return (
       <div className="auth-message auth-message-error">
-        Supabase is not configured yet. Add the values from <code>.env.example</code>{" "}
-        to <code>.env.local</code>, then restart the server.
+        Sign-in is temporarily unavailable. Please try again later.
+      </div>
+    );
+  }
+
+  if (mode === "forgot") {
+    return (
+      <div className="login-controls">
+        <form onSubmit={sendResetLink}>
+          <label htmlFor="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+          />
+          <button className="button button-stamp" disabled={status === "loading"}>
+            {status === "loading" ? "Working…" : "Send reset link"}
+          </button>
+          <button
+            className="text-button"
+            type="button"
+            onClick={() => {
+              setMode("password");
+              setMessage("");
+              setStatus("idle");
+            }}
+          >
+            Back to sign in
+          </button>
+        </form>
+        {message ? (
+          <p
+            className={`auth-message ${status === "error" ? "auth-message-error" : ""}`}
+            role="status"
+          >
+            {message}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -146,6 +213,17 @@ export default function LoginForm({
             Create account
           </button>
         </div>
+        <button
+          className="text-button"
+          type="button"
+          onClick={() => {
+            setMode("forgot");
+            setMessage("");
+            setStatus("idle");
+          }}
+        >
+          Forgot password?
+        </button>
         <p className="auth-footnote">
           When you create an account, you may need to confirm your email
           before signing in with your password.

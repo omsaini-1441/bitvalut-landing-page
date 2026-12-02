@@ -1,5 +1,9 @@
 import { SiteFooter } from "@/components/site-footer";
 import RecoveryManager from "@/app/account/recovery/recovery-manager";
+import {
+  decryptRecoveryKey,
+  type RecoveryKeyEnvelope,
+} from "@/lib/crypto/recovery-key";
 import { getServerConfig } from "@/lib/env.server";
 import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
@@ -18,16 +22,38 @@ export default async function AccountPage() {
 
   if (!user) redirect("/login?next=/account");
 
+  const serverConfig = getServerConfig();
   const { data: storedKey } =
     supabase && user
       ? await supabase
           .from("recovery_keys")
-          .select("updated_at")
+          .select(
+            "updated_at,ciphertext,data_iv,data_tag,wrapped_key,key_iv,key_tag,key_version",
+          )
           .eq("user_id", user.id)
           .maybeSingle()
       : { data: null };
 
-  const configured = Boolean(supabase && getServerConfig() && user);
+  let integrity: "ok" | "failed" | null = null;
+  if (storedKey && serverConfig) {
+    const envelope: RecoveryKeyEnvelope = {
+      ciphertext: storedKey.ciphertext,
+      dataIv: storedKey.data_iv,
+      dataTag: storedKey.data_tag,
+      wrappedKey: storedKey.wrapped_key,
+      keyIv: storedKey.key_iv,
+      keyTag: storedKey.key_tag,
+      keyVersion: storedKey.key_version,
+    };
+    try {
+      decryptRecoveryKey(envelope, serverConfig.recoveryKeyKek);
+      integrity = "ok";
+    } catch {
+      integrity = "failed";
+    }
+  }
+
+  const configured = Boolean(supabase && serverConfig && user);
 
   return (
     <div className="document-shell">
@@ -56,7 +82,7 @@ export default async function AccountPage() {
               </a>
             ) : (
               <div className="auth-message auth-message-error">
-                Download delivery is waiting for server configuration.
+                The download is temporarily unavailable. Please try again later.
               </div>
             )}
           </div>
@@ -97,6 +123,7 @@ export default async function AccountPage() {
             <RecoveryManager
               hasKey={Boolean(storedKey)}
               updatedAt={storedKey?.updated_at ?? null}
+              integrity={integrity}
               configured={configured}
             />
           </div>

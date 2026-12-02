@@ -47,7 +47,9 @@ export async function middleware(request: NextRequest) {
 
   const protectedRoute =
     request.nextUrl.pathname.startsWith("/download") ||
-    request.nextUrl.pathname.startsWith("/account");
+    request.nextUrl.pathname.startsWith("/account") ||
+    request.nextUrl.pathname.startsWith("/api/download") ||
+    request.nextUrl.pathname === "/login/reset";
 
   if (!user && protectedRoute) {
     const loginUrl = request.nextUrl.clone();

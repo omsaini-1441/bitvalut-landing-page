@@ -5,24 +5,24 @@ import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
   const supabase = await createClient();
-  const serverConfig = getServerConfig();
-  const admin = createAdminClient();
-
-  if (!supabase || !serverConfig || !admin) {
-    return NextResponse.json(
-      { error: "Download delivery is not configured." },
-      { status: 503 },
-    );
-  }
-
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = supabase ? await supabase.auth.getUser() : { data: { user: null } };
 
   if (!user) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", "/account");
     return NextResponse.redirect(loginUrl);
+  }
+
+  const serverConfig = getServerConfig();
+  const admin = createAdminClient();
+
+  if (!supabase || !serverConfig || !admin) {
+    return NextResponse.json(
+      { error: "The download is temporarily unavailable." },
+      { status: 503 },
+    );
   }
 
   const { error } = await admin.from("download_events").insert({
