@@ -7,9 +7,9 @@ import {
 import {
   decryptRecoveryKey,
   encryptRecoveryKey,
-  normalizeRecoveryKey,
   type RecoveryKeyEnvelope,
 } from "@/lib/crypto/recovery-key";
+import { normalizeRecoveryKey } from "@/lib/recovery-key-file";
 import { getServerConfig } from "@/lib/env.server";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";

@@ -103,8 +103,9 @@ export default async function AccountPage() {
             <h2>After you install, save the key here.</h2>
             <p>
               BitVault shows the recovery key once on the phone. We do not
-              create it. Paste the key, or choose the text file you saved from
-              the app. Only this signed-in account can open the stored copy.
+              create it. Paste the key, download it as a text file, or choose
+              that same file later. Only this signed-in account can open the
+              stored copy.
             </p>
             <div className="trust-note">
               <strong>What is stored</strong>

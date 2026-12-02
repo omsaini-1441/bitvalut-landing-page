@@ -921,8 +921,9 @@ a {
 }
 
 .auth-provider:disabled,
-.button:disabled {
-  cursor: wait;
+.button:disabled,
+.text-button:disabled {
+  cursor: not-allowed;
   opacity: 0.55;
 }
 
@@ -1089,6 +1090,22 @@ a {
   display: grid;
   gap: 0.45rem;
   margin-top: 0.4rem;
+}
+
+.file-key-row {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.file-key-row .text-button {
+  justify-self: start;
+}
+
+.login-controls form .file-key-note,
+.recovery-form .file-key-note {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .file-key input {

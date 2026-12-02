@@ -1,8 +1,11 @@
+import { normalizeRecoveryKey } from "../recovery-key-file.ts";
 import {
   createCipheriv,
   createDecipheriv,
   randomBytes,
 } from "node:crypto";
+
+export { normalizeRecoveryKey };
 
 const ALGORITHM = "aes-256-gcm";
 const IV_LENGTH = 12;
@@ -18,13 +21,6 @@ export type RecoveryKeyEnvelope = {
   keyTag: string;
   keyVersion: number;
 };
-
-export function normalizeRecoveryKey(value: string) {
-  const recoveryKey = value.trim();
-  if (recoveryKey.length < 16 || recoveryKey.length > 512) return null;
-  if (/[\u0000-\u001F\u007F]/.test(recoveryKey)) return null;
-  return recoveryKey;
-}
 
 function encode(value: Buffer) {
   return value.toString("base64");

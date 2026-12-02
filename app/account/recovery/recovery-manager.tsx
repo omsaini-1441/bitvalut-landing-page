@@ -2,6 +2,11 @@
 
 import { ChangeEvent, useActionState, useState } from "react";
 import {
+  parseRecoveryKeyFile,
+  recoveryKeyFileContents,
+  RECOVERY_KEY_FILENAME,
+} from "@/lib/recovery-key-file";
+import {
   deleteRecoveryKey,
   revealRecoveryKey,
   saveRecoveryKey,
@@ -19,6 +24,22 @@ function Status({ state }: { state: RecoveryActionState }) {
       {state.message}
     </p>
   ) : null;
+}
+
+function downloadKeyFile(recoveryKey: string) {
+  const contents = recoveryKeyFileContents(recoveryKey);
+  if (!contents) return false;
+  const url = URL.createObjectURL(
+    new Blob([contents], { type: "text/plain;charset=utf-8" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = RECOVERY_KEY_FILENAME;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
 }
 
 export default function RecoveryManager({
@@ -48,6 +69,7 @@ export default function RecoveryManager({
     initialState,
   );
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   const [keyText, setKeyText] = useState("");
   const [fileNote, setFileNote] = useState("");
 
@@ -55,17 +77,19 @@ export default function RecoveryManager({
     const file = event.target.files?.[0];
     if (!file) return;
     setKeyText("");
-    if (file.size > 4096) {
-      setFileNote("That file is too large to contain a supported recovery key.");
+    const parsed = parseRecoveryKeyFile(await file.text(), file.size);
+    if (parsed.status === "error") {
+      setFileNote(parsed.error);
       return;
     }
-    const text = (await file.text()).trim();
-    if (text.length < 16 || text.length > 512) {
-      setFileNote("That file does not contain a recovery key.");
-      return;
-    }
-    setKeyText(text);
+    setKeyText(parsed.recoveryKey);
     setFileNote(file.name);
+  }
+
+  function exportKeyFile(recoveryKey: string) {
+    if (!downloadKeyFile(recoveryKey)) return;
+    setDownloaded(true);
+    window.setTimeout(() => setDownloaded(false), 2000);
   }
 
   if (!configured) {
@@ -93,15 +117,25 @@ export default function RecoveryManager({
           value={keyText}
           onChange={(event) => setKeyText(event.target.value)}
         />
-        <label className="file-key" htmlFor="recovery-file">
-          Or choose the text file you saved
-          <input
-            id="recovery-file"
-            type="file"
-            accept=".txt,.key,text/plain"
-            onChange={readKeyFile}
-          />
-        </label>
+        <div className="file-key-row">
+          <label className="file-key" htmlFor="recovery-file">
+            Or choose the text file you saved
+            <input
+              id="recovery-file"
+              type="file"
+              accept=".txt,.key,text/plain"
+              onChange={readKeyFile}
+            />
+          </label>
+          <button
+            className="text-button"
+            type="button"
+            disabled={!keyText}
+            onClick={() => exportKeyFile(keyText)}
+          >
+            {downloaded ? "Downloaded" : "Download as file"}
+          </button>
+        </div>
         {fileNote ? (
           <p
             className={`auth-message ${fileNote.startsWith("That file") ? "auth-message-error" : ""}`}
@@ -109,6 +143,10 @@ export default function RecoveryManager({
             {fileNote}
           </p>
         ) : null}
+        <p className="auth-footnote file-key-note">
+          Download saves a plain <code>{RECOVERY_KEY_FILENAME}</code> file. The
+          same file can be chosen later in this form.
+        </p>
         <label htmlFor="save-confirmation">
           Type <strong>SAVE</strong> to confirm
         </label>
@@ -197,17 +235,26 @@ export default function RecoveryManager({
         <div className="revealed-key">
           <span>Recovery key</span>
           <code>{revealState.recoveryKey}</code>
-          <button
-            className="text-button"
-            type="button"
-            onClick={async () => {
-              await navigator.clipboard.writeText(revealState.recoveryKey ?? "");
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            }}
-          >
-            {copied ? "Copied" : "Copy key"}
-          </button>
+          <div className="form-actions">
+            <button
+              className="text-button"
+              type="button"
+              onClick={async () => {
+                await navigator.clipboard.writeText(revealState.recoveryKey ?? "");
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 2000);
+              }}
+            >
+              {copied ? "Copied" : "Copy key"}
+            </button>
+            <button
+              className="text-button"
+              type="button"
+              onClick={() => exportKeyFile(revealState.recoveryKey ?? "")}
+            >
+              {downloaded ? "Downloaded" : "Download as file"}
+            </button>
+          </div>
         </div>
       ) : (
         <form action={revealAction}>
