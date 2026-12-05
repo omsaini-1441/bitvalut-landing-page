@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { faqs } from "@/lib/faq";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { useState } from "react";
 
 const scrapeLine =
   "AI agents scrape · crawl · index · train · resell · scrape · crawl · index · train · resell · ";
@@ -55,6 +56,82 @@ function ScrapeAgents() {
   );
 }
 
+const envelopeSteps = [
+  ["01", "Phone vault", "On the device. Encrypted.", "Never leaves the phone"],
+  ["02", "Recovery key", "Optional. Shown once in the app.", ""],
+  ["03", "AES-256-GCM", "Data key wrapped by the server KEK.", ""],
+  ["04", "Database", "Ciphertext only. Not the vault.", ""],
+] as const;
+
+function EnvelopeDiagram() {
+  return (
+    <ol className="envelope" aria-label="How a saved recovery key is stored">
+      {envelopeSteps.map(([serial, title, detail, note]) => (
+        <li key={serial}>
+          <span className="envelope-serial">{serial}</span>
+          <div>
+            <strong>{title}</strong>
+            <p>{detail}</p>
+            {note ? <span className="ledger-status">{note}</span> : null}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function FaqList() {
+  const [open, setOpen] = useState<Set<number>>(new Set());
+
+  function toggle(index: number) {
+    setOpen((current) => {
+      const next = new Set(current);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
+  }
+
+  return (
+    <div className="faq-list">
+      {faqs.map((item, index) => {
+        const expanded = open.has(index);
+        const panelId = `faq-panel-${index}`;
+        const buttonId = `faq-button-${index}`;
+        return (
+          <article key={item.question}>
+            <h3>
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                onClick={() => toggle(index)}
+              >
+                {item.question}
+                <svg className="faq-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2 4.5 6 8.5 10 4.5" />
+                </svg>
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              className="faq-panel"
+              data-open={expanded ? "true" : "false"}
+            >
+              <div className="faq-panel-inner">
+                <p>{item.answer}</p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
 function ScrapeTicker() {
   const reduce = useReducedMotion();
 
@@ -93,13 +170,14 @@ export default function Home() {
         <ScrapeAgents />
         <div className="hero-copy">
           <h1 id="hero-title" className="r-headline">
-            Your passwords,
+            Passwords with
             <br />
-            on silent.
+            nowhere to leak.
           </h1>
           <p className="hero-deck r-hero-deck">
-            The offline password manager for Android. No signal. No cloud. No
-            leaks. Keep logins on your phone, with no internet permission.
+            In the AI era, agents roam and scrape the internet like nothing
+            before it. Keep your logins off the grid — on your Android phone,
+            with no internet permission.
           </p>
           <ScrapeTicker />
         </div>
@@ -108,10 +186,8 @@ export default function Home() {
           <div className="pass-art">
             <img
               className="seal-plate r-seal-plate"
-              src="/brand/emblem-plate.svg"
-              alt="MuteVault mark: a closed padlock with a muted speaker cut out of it. The vault stays on the phone, with no internet permission."
-              width={320}
-              height={320}
+              src="/brand/seal.svg"
+              alt="Engraved MuteVault seal. The vault stays on the phone, with no internet permission."
             />
           </div>
           <div className="claim-stub">
@@ -130,7 +206,7 @@ export default function Home() {
               <Arrow />
             </Link>
             <div className="serial r-serial-block" aria-hidden="true">
-              <span>Serial: MV-000001</span>
+              <span>Serial: BV-000001</span>
               <i />
             </div>
           </div>
@@ -216,41 +292,46 @@ export default function Home() {
       </section>
 
       <section className="utility-section" id="encryption">
-        <div className="utility-heading">
-          <h2>Encrypted on the phone.</h2>
-          <p>
-            The vault on the device is encrypted. This website does not ship
-            the Android app, so it does not name the cipher inside the
-            on-device database. That algorithm lives in the app. We will not
-            guess it here.
-          </p>
-        </div>
-        <div className="utility-copy">
-          <p>
-            What this site does implement is the optional recovery-key copy.
-            If you save a key, it is envelope-encrypted with AES-256-GCM. A
-            random 256-bit data key encrypts the recovery key, and a
-            key-encryption key held on the server wraps that data key, also
-            with AES-256-GCM. The database stores ciphertext, not the plaintext
-            key. After you sign in, the server can unwrap the envelope and show
-            the key to you. That is useful, and it is not zero-knowledge.
-            Anyone who can use the server key together with your signed-in
-            account can read the stored recovery key. They still cannot read
-            the vault, because the vault was never uploaded.
-          </p>
-          <p>
-            The master password is not sent here. There is no email reset
-            inside the app. If the master password, the recovery key, and every
-            backup are all gone, the vault cannot be opened. We cannot
-            reconstruct a file we never had. The{" "}
-            <Link href="/privacy">privacy policy</Link> states the same limit.
-          </p>
+        <div className="encryption-layout">
+          <div>
+            <h2>Encrypted on the phone.</h2>
+            <div className="utility-copy">
+              <p>
+                What this site does implement is the optional recovery-key copy.
+                If you save a key, it is envelope-encrypted with AES-256-GCM. A
+                random 256-bit data key encrypts the recovery key, and a
+                key-encryption key held on the server wraps that data key, also
+                with AES-256-GCM. The database stores ciphertext, not the plaintext
+                key. After you sign in, the server can unwrap the envelope and show
+                the key to you. That is useful, and it is not zero-knowledge.
+                Anyone who can use the server key together with your signed-in
+                account can read the stored recovery key. They still cannot read
+                the vault, because the vault was never uploaded.
+              </p>
+              <p>
+                The master password is not sent here. There is no email reset
+                inside the app. If the master password, the recovery key, and every
+                backup are all gone, the vault cannot be opened. We cannot
+                reconstruct a file we never had. The{" "}
+                <Link href="/privacy">privacy policy</Link> states the same limit.
+              </p>
+            </div>
+          </div>
+          <div className="encryption-aside">
+            <p>
+              The vault on the device is encrypted. This website does not ship
+              the Android app, so it does not name the cipher inside the
+              on-device database. That algorithm lives in the app. We will not
+              guess it here.
+            </p>
+            <EnvelopeDiagram />
+          </div>
         </div>
       </section>
 
       <section className="recovery-section" id="recovery">
         <div className="recovery-seal" aria-hidden="true">
-          <BrandMark />
+          <img className="brand-mark" src="/brand/emblem.svg" alt="" width={32} height={32} />
           <span>Optional web recovery</span>
         </div>
         <div>
@@ -316,14 +397,7 @@ export default function Home() {
             <Link href="/terms">terms</Link> before you save a recovery key.
           </p>
         </div>
-        <div className="faq-list">
-          {faqs.map((item) => (
-            <article key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </article>
-          ))}
-        </div>
+        <FaqList />
       </section>
 
       <section className="closing-section">
