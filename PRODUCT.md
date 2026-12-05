@@ -12,25 +12,25 @@ Next.js
 
 ## Users
 
-Primary visitors are Android users who want passwords off the cloud and are deciding whether BitVault is that tool. The Android app has no account or sync; the website now offers a separate account for gated downloads and optional recovery-key escrow.
+Primary visitors are Android users who want passwords off the cloud and are deciding whether MuteVault is that tool. The Android app has no account or sync; the website now offers a separate account for gated downloads and optional recovery-key escrow.
 
 They arrive while evaluating trust: where secrets live, what happens if they lose a phone or a password, and whether “offline” is real or marketing.
 
 ## Product Purpose
 
-This site is the public face of BitVault, a phone-local password manager for Android. Secrets live on the device. There is no account, no server, and no cloud sync in the app.
+This site is the public face of MuteVault, a phone-local password manager for Android. Secrets live on the device. There is no account, no server, and no cloud sync in the app.
 
 Success: the offline model is unmistakable, the product value is desirable, and the visitor signs in to claim the free APK. After authentication they can optionally save an encrypted recovery key.
 
 ## Positioning
 
-The BitVault Android app is local-only and declares no `INTERNET` permission. Unlock is a master password (or fingerprint on this phone). Moving to another phone means copying one encrypted `.vault` backup — not signing into a vendor cloud. A separate website account gates APK delivery, records downloads, and can hold an envelope-encrypted recovery key; it does not sync or contain the Android vault.
+The MuteVault Android app is local-only and declares no `INTERNET` permission. Unlock is a master password (or fingerprint on this phone). Moving to another phone means copying one encrypted `.vault` backup — not signing into a vendor cloud. A separate website account gates APK delivery, records downloads, and can hold an envelope-encrypted recovery key; it does not sync or contain the Android vault.
 
 A neighboring password manager that ships accounts, sync, or a backend cannot truthfully copy that claim.
 
 ## Operating Context
 
-Using or evaluating BitVault means these facts:
+Using or evaluating MuteVault means these facts:
 
 - First launch: create a master password, save a recovery key shown once, then land on Home.
 - Later launches: Lock screen; password and/or fingerprint; forgot-password uses the recovery key, then a new master password.
@@ -53,7 +53,7 @@ Using or evaluating BitVault means these facts:
 
 ## Brand Commitments
 
-- Name: **BitVault**. Organization in the Android package: `com.bonfire.vault` (Bonfire).
+- Name: **MuteVault**. Organization in the Android package: `com.bonfire.vault` (Bonfire).
 - Voice in product docs the owner supplied: plain, precise, explicit about tradeoffs — including irreversible loss if password, recovery key, and backup are all gone. Do not soften that into a reversible “reset.”
 - Never imply that the Android app uses cloud accounts or sync. Website account and recovery escrow claims must be explicitly separated from the offline app.
 - Recovery escrow uses server-managed envelope encryption. Do not call it zero-knowledge; the server can decrypt after authenticated access.
@@ -61,7 +61,7 @@ Using or evaluating BitVault means these facts:
 
 ## Evidence on Hand
 
-- Product truth for v1: sibling app `../BitVault`, especially `docs/overview.md`, `docs/flow.md`, and `docs/tech-stack.md`.
+- Product truth for v1: sibling app `../BitVault` (folder name; the product is MuteVault), especially `docs/overview.md`, `docs/flow.md`, and `docs/tech-stack.md`.
 - Android launcher assets exist in that app (`ic_launcher` / foreground drawables). This landing-page repo has none yet.
 - No testimonials, press, benchmarks, pricing, or public store ranking are on hand. Do not fabricate them.
 - GitHub repo for this site and the APK CTA: https://github.com/omsaini-1441/bitvalut-landing-page (releases for the download). No Play Store listing.

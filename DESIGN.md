@@ -1,5 +1,5 @@
 ---
-name: BitVault
+name: MuteVault
 description: Security-document landing system for an offline Android vault
 colors:
   ivory: "#F7F7F4"
@@ -56,13 +56,13 @@ components:
     height: "3.35rem"
 ---
 
-# Design System: BitVault
+# Design System: MuteVault
 
 ## Overview
 
 **Creative North Star: "The Security Document Atelier"**
 
-BitVault’s public surfaces read like an engraved security document: warm ivory stock, midnight navy fields, cobalt linework, and machined silver. The mark is a geometric BV monogram in an octagonal vault plate. Headlines carry the offer; serial marks and perforated stubs carry the proof.
+MuteVault’s public surfaces read like an engraved security document: warm ivory stock, midnight navy fields, cobalt linework, and machined silver. The mark is a closed padlock with a muted-speaker cutout, in cobalt on ivory and ivory on navy. Headlines carry the offer; serial marks and perforated stubs carry the proof.
 
 **Key Characteristics:**
 - Square-cornered documents, not rounded product cards

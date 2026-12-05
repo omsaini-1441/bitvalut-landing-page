@@ -13,7 +13,7 @@ export default function ErrorPage({
     <div className="document-shell">
       <main className="status-page">
         <Link className="auth-wordmark" href="/">
-          BitVault
+          MuteVault
         </Link>
         <p className="document-serial">Interrupted document</p>
         <h1>This page did not finish loading.</h1>
@@ -26,7 +26,7 @@ export default function ErrorPage({
             Try again
           </button>
           <Link className="text-link" href="/">
-            Back to BitVault
+            Back to MuteVault
           </Link>
         </div>
       </main>

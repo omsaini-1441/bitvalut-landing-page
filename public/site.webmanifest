@@ -1,7 +1,7 @@
 {
-  "name": "BitVault",
-  "short_name": "BitVault",
-  "description": "An offline Android password manager. Your vault is not an account.",
+  "name": "MuteVault",
+  "short_name": "MuteVault",
+  "description": "Free offline password manager for Android. The website account is only for the download and an optional recovery key.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F7F4",
