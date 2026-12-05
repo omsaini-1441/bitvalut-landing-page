@@ -98,7 +98,7 @@ export default function Home() {
             <img
               className="seal-plate r-seal-plate"
               src="/brand/seal.svg"
-              alt="Engraved BitVault seal. The vault stays on the phone, with no internet permission."
+              alt="Engraved MuteVault seal that reads ‘Offline Vault’ and ‘No Internet.’"
             />
           </div>
           <div className="claim-stub">
