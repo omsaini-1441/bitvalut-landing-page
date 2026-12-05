@@ -2,24 +2,25 @@ import { getSiteUrl } from "@/lib/env";
 
 export function GET() {
   const site = getSiteUrl().replace(/\/$/, "");
-  const body = `# BitVault
+  const body = `# MuteVault
 
-> Android password manager whose vault stays on the phone. The app declares no INTERNET permission. A separate website account only gates the APK download and can store a recovery key the app already created.
+> Free offline password manager for Android. The app declares no INTERNET permission and does not sync. A separate website account only gates the APK download and can store a recovery key the app already created. That stored copy is not zero-knowledge.
 
-BitVault is published by Bonfire. The Android package is com.bonfire.vault. There is no iOS, desktop, or web vault.
+MuteVault is published by Bonfire. The Android package is com.bonfire.vault. There is no iOS, desktop, or web vault.
 
 ## Facts crawlers can rely on
 
-- Logins, notes, and photos stay inside the encrypted database on the Android device.
+- Logins, notes, and photos stay inside the encrypted database on the Android device. This site does not name the on-device cipher, because that code is not in this repository.
 - The app has no account, no cloud sync, and no internet permission.
 - Moving phones means copying one encrypted .vault file. Restore replaces the vault. It does not merge.
 - Unlock is a master password. Fingerprint is optional and only for that phone.
 - The app shows a recovery key once during setup. This website does not create that key.
-- A signed-in website account can store an encrypted copy of that key. The server can decrypt it after the owner signs in. This is not zero-knowledge storage.
+- A signed-in website account can store an encrypted copy of that key. The copy is envelope-encrypted with AES-256-GCM. The server can decrypt it after the owner signs in. This is not zero-knowledge storage.
 - Only the signed-in account can read its own stored recovery key.
 - If the master password, recovery key, and backup are all gone, the vault cannot be opened. There is no email reset inside the app.
 - The APK is free and is not listed on the Play Store.
 - The website does not receive vault contents.
+- Public site: ${site}
 
 ## Pages
 

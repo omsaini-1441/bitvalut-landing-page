@@ -16,7 +16,7 @@ export function LegalPage({
     <div className="document-shell">
       <main className="legal-page">
         <Link className="auth-wordmark" href="/">
-          BitVault
+          MuteVault
         </Link>
         <article className="legal-document">
           <p className="document-serial">{serial}</p>

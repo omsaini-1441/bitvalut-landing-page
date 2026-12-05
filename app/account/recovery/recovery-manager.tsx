@@ -113,7 +113,7 @@ export default function RecoveryManager({
           maxLength={512}
           autoComplete="off"
           spellCheck={false}
-          placeholder="Paste the key BitVault showed during setup"
+          placeholder="Paste the key MuteVault showed during setup"
           value={keyText}
           onChange={(event) => setKeyText(event.target.value)}
         />

@@ -4,13 +4,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const description =
-  "Terms for the BitVault website account, the Android APK, and optional recovery-key storage.";
+  "Terms for the MuteVault website account, the Android APK, and optional recovery-key storage.";
 
 export const metadata: Metadata = {
   title: "Terms and conditions",
   description,
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms and conditions — BitVault", description },
+  openGraph: { title: "Terms and conditions — MuteVault", description, url: "/terms" },
 };
 
 export default function TermsPage() {
@@ -71,7 +71,7 @@ export default function TermsPage() {
       <h2>Recovery key storage</h2>
       <p>
         Saving a recovery key here is optional. If you save one, we store an
-        envelope-encrypted copy. Our server holds the key that can unwrap it,
+        envelope-encrypted copy (AES-256-GCM). Our server holds the key that can unwrap it,
         and can decrypt the recovery key after you sign in. That storage is
         not zero-knowledge. Read the{" "}
         <Link href="/privacy">privacy policy</Link> before you paste a key.
@@ -99,7 +99,7 @@ export default function TermsPage() {
         <li>probe, disrupt, or overload the site or its authentication;</li>
         <li>attempt to access another person’s account or recovery key;</li>
         <li>redistribute the APK as your own product or misstate what the app does;</li>
-        <li>use the site to store anything other than your own BitVault recovery key.</li>
+        <li>use the site to store anything other than your own MuteVault recovery key.</li>
       </ul>
 
       <h2>Availability</h2>

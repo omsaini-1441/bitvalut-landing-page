@@ -19,7 +19,7 @@ export default async function ResetPasswordPage() {
     <div className="document-shell">
       <main className="auth-page">
         <Link className="auth-wordmark" href="/">
-          BitVault
+          MuteVault
         </Link>
         <section className="auth-certificate">
           <div className="auth-copy">

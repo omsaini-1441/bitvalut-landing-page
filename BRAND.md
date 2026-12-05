@@ -1,8 +1,8 @@
-# BitVault brand
+# MuteVault brand
 
-The mark is a geometric **BV** monogram cut into an octagonal vault plate. It stands for a sealed, local chamber: passwords that do not join the network. It is not a padlock, a shield, or a keyhole.
+The mark is a closed padlock with a muted-speaker cutout, drawn in the existing cobalt and ivory. It stands for a vault that does not join the network. The mint concept color is not used on the site; the mark takes vault cobalt on ivory and ivory on navy.
 
-The wordmark is **BITVAULT**, set in Barlow Condensed Bold with open tracking. The emblem and the wordmark work apart or together.
+The wordmark is **MUTEVAULT**, set in Barlow Condensed Bold with open tracking. The emblem and the wordmark work apart or together.
 
 ## Promise
 

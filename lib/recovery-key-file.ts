@@ -1,4 +1,4 @@
-export const RECOVERY_KEY_FILENAME = "bitvault-recovery-key.txt";
+export const RECOVERY_KEY_FILENAME = "mutevault-recovery-key.txt";
 
 export function normalizeRecoveryKey(value: string) {
   const recoveryKey = value.replace(/^\uFEFF/, "").trim();
