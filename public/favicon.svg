@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" fill="#F7F7F4"/>
-  
-    <g transform="translate(2 2) scale(0.9375)">
-    <polygon points="43.48,4.28 59.72,20.52 59.72,43.48 43.48,59.72 20.52,59.72 4.28,43.48 4.28,20.52 20.52,4.28" fill="#0B1B42"/>
-    <g fill="#F7F7F4">
-  <rect x="13.5" y="14" width="7.5" height="36"/>
-  <path d="M21 14h13.5l6.5 6.5v5L34.5 31H21Z"/>
-  <path d="M21 34h15.5l6.5 6.5V47H21Z"/>
-  <path d="M37 14.5h8.5L54 32l-8.5 17.5H37L46.5 32Z"/>
-</g>
-    
-    
+  <defs>
+    <mask id="mv-favicon" maskUnits="userSpaceOnUse" x="0" y="0" width="88" height="104">
+      <rect x="4" y="36" width="80" height="64" rx="18" fill="#fff"/>
+      <g fill="#000" transform="translate(22 46) scale(2.15)">
+        <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+        <rect x="-2.8" y="10.4" width="20.6" height="3.1" rx="1.55" transform="rotate(-40 7.5 11.95)"/>
+      </g>
+    </mask>
+  </defs>
+  <g transform="translate(7.2 2.4) scale(0.565)">
+    <path d="M25 44.5V38a19 19 0 0 1 38 0v6.5" fill="none" stroke="#315DA8" stroke-width="12" stroke-linecap="butt"/>
+    <rect x="4" y="36" width="80" height="64" rx="18" fill="#315DA8" mask="url(#mv-favicon)"/>
   </g>
-  
 </svg>

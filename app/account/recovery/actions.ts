@@ -56,7 +56,7 @@ export async function saveRecoveryKey(
   if (!recoveryKey) {
     return {
       status: "error",
-      message: "Enter the complete recovery key shown by BitVault.",
+      message: "Enter the complete recovery key shown by MuteVault.",
     };
   }
   if (confirmation !== "SAVE") {

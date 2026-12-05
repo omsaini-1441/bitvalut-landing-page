@@ -2,11 +2,23 @@
 
 import { BrandMark } from "@/components/brand-mark";
 import { SiteFooter } from "@/components/site-footer";
+import { faqs } from "@/lib/faq";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
 const scrapeLine =
   "AI agents scrape · crawl · index · train · resell · scrape · crawl · index · train · resell · ";
+
+const compareRows = [
+  ["Where logins live", "On that Android phone", "On the vendor’s servers, copied to signed-in devices"],
+  ["Internet permission", "Not declared", "Required for the account and for sync"],
+  ["Account for the vault", "None. The website account only downloads the APK", "Required to open the product"],
+  ["Sync", "None. You copy one encrypted .vault file", "Automatic cloud sync"],
+  ["New phone", "Export, carry the file, restore. Restore replaces the vault", "Sign in and the vendor sends the vault down"],
+  ["Forgotten password", "Recovery key shown once, plus the vault file. No email reset in the app", "Usually a reset with the vendor’s account"],
+  ["Autofill, iOS, sharing", "Not in this version", "Common"],
+  ["Price", "Free APK. Not on the Play Store", "Often a free tier and a paid plan"],
+];
 
 function Arrow() {
   return (
@@ -63,12 +75,12 @@ export default function Home() {
   return (
     <main className="landing">
       <header className="site-nav r-nav-rule">
-        <Link className="brand r-wordmark" href="/" aria-label="BitVault home">
+        <Link className="brand r-wordmark" href="/" aria-label="MuteVault home">
           <BrandMark />
-          <span>BitVault</span>
+          <span>MuteVault</span>
         </Link>
         <nav className="nav-links r-nav-links" aria-label="Primary navigation">
-          <a href="#protection">How it protects</a>
+          <a href="#offline">How it protects</a>
           <a href="#recovery">Recovery</a>
         </nav>
         <Link className="sign-in r-sign-in" href="/login">
@@ -81,14 +93,13 @@ export default function Home() {
         <ScrapeAgents />
         <div className="hero-copy">
           <h1 id="hero-title" className="r-headline">
-            Passwords with
+            Your passwords,
             <br />
-            nowhere to leak.
+            on silent.
           </h1>
           <p className="hero-deck r-hero-deck">
-            In the AI era, agents roam and scrape the internet like nothing
-            before it. Keep your logins off the grid — on your Android phone,
-            with no internet permission.
+            The offline password manager for Android. No signal. No cloud. No
+            leaks. Keep logins on your phone, with no internet permission.
           </p>
           <ScrapeTicker />
         </div>
@@ -97,8 +108,10 @@ export default function Home() {
           <div className="pass-art">
             <img
               className="seal-plate r-seal-plate"
-              src="/brand/seal.svg"
-              alt="Engraved BitVault seal. The vault stays on the phone, with no internet permission."
+              src="/brand/emblem-plate.svg"
+              alt="MuteVault mark: a closed padlock with a muted speaker cut out of it. The vault stays on the phone, with no internet permission."
+              width={320}
+              height={320}
             />
           </div>
           <div className="claim-stub">
@@ -113,38 +126,41 @@ export default function Home() {
               </span>
             </div>
             <Link className="button button-stamp r-stub-cta" href="/login">
-              Get BitVault free
+              Get MuteVault free
               <Arrow />
             </Link>
             <div className="serial r-serial-block" aria-hidden="true">
-              <span>Serial: BV-000001</span>
+              <span>Serial: MV-000001</span>
               <i />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="proof-intro r-proof-band" id="protection">
+      {/* TODO: Add real Android app screenshots when image files exist in this repo. Do not use mock or placeholder screenshots. */}
+
+      <section className="proof-intro r-proof-band" id="offline">
         <img
           className="proof-guilloche r-proof-guilloche"
           src="/brand/trust-waves.svg"
           alt=""
         />
         <div className="proof-intro-copy">
-          <h2 className="r-proof-title">Your vault is not an account.</h2>
+          <h2 className="r-proof-title">Offline. No internet permission.</h2>
           <p className="r-proof-copy">
-            Your Android vault stays completely local on your device. An
-            optional web account gates downloads and can hold an encrypted
-            recovery key.
+            The Android vault stays on the phone. It declares no internet
+            permission, so it cannot sync or upload logins. A separate website
+            account only gates the free APK and can hold an optional recovery
+            key. That account is not the vault.
           </p>
         </div>
       </section>
 
-      <section className="utility-section">
+      <section className="utility-section" id="daily">
         <div className="utility-heading">
           <h2>Useful every day. Quiet by design.</h2>
           <p>
-            BitVault handles the small work a password manager should, without
+            MuteVault handles the small work a password manager should, without
             turning your vault into somebody else&apos;s dataset.
           </p>
         </div>
@@ -161,7 +177,7 @@ export default function Home() {
               whileHover={{ x: 8 }}
               transition={{ duration: 0.25 }}
             >
-              <span className="ledger-serial">BV-{String(index + 1).padStart(3, "0")}</span>
+              <span className="ledger-serial">MV-{String(index + 1).padStart(3, "0")}</span>
               <h3>{verb}</h3>
               <p>{detail}</p>
               <span className="ledger-status">Local</span>
@@ -170,13 +186,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifest-section">
+      <section className="manifest-section" id="sync">
         <div className="manifest-copy">
-          <h2>No permission. No path out.</h2>
+          <h2>No cloud sync for the vault.</h2>
           <p>
-            Android apps must declare internet access. BitVault does not. Your
+            Android apps must declare internet access. MuteVault does not. Your
             logins, notes, and attached photos stay inside the encrypted
-            database on your phone.
+            database on your phone. This website never receives them. Signing
+            in here does not sign the app in.
           </p>
           <div className="manifest-proof" aria-label="Android manifest proof">
             <span>AndroidManifest.xml</span>
@@ -185,7 +202,7 @@ export default function Home() {
           </div>
         </div>
         <div className="transfer-story">
-          <span className="transfer-file">bitvault.vault</span>
+          <span className="transfer-file">mutevault.vault</span>
           <div className="transfer-line" aria-hidden="true">
             <i />
           </div>
@@ -193,6 +210,40 @@ export default function Home() {
           <p>
             Export a <code>.vault</code> backup, move it with USB, Nearby Share,
             or the folder you choose, then restore it on the next phone.
+            Restore replaces the vault. It does not merge.
+          </p>
+        </div>
+      </section>
+
+      <section className="utility-section" id="encryption">
+        <div className="utility-heading">
+          <h2>Encrypted on the phone.</h2>
+          <p>
+            The vault on the device is encrypted. This website does not ship
+            the Android app, so it does not name the cipher inside the
+            on-device database. That algorithm lives in the app. We will not
+            guess it here.
+          </p>
+        </div>
+        <div className="utility-copy">
+          <p>
+            What this site does implement is the optional recovery-key copy.
+            If you save a key, it is envelope-encrypted with AES-256-GCM. A
+            random 256-bit data key encrypts the recovery key, and a
+            key-encryption key held on the server wraps that data key, also
+            with AES-256-GCM. The database stores ciphertext, not the plaintext
+            key. After you sign in, the server can unwrap the envelope and show
+            the key to you. That is useful, and it is not zero-knowledge.
+            Anyone who can use the server key together with your signed-in
+            account can read the stored recovery key. They still cannot read
+            the vault, because the vault was never uploaded.
+          </p>
+          <p>
+            The master password is not sent here. There is no email reset
+            inside the app. If the master password, the recovery key, and every
+            backup are all gone, the vault cannot be opened. We cannot
+            reconstruct a file we never had. The{" "}
+            <Link href="/privacy">privacy policy</Link> states the same limit.
           </p>
         </div>
       </section>
@@ -203,12 +254,16 @@ export default function Home() {
           <span>Optional web recovery</span>
         </div>
         <div>
-          <h2>Keep the key that gets you back in.</h2>
+          <h2>Backup and recovery.</h2>
           <p>
-            BitVault shows a recovery key once during setup. After signing in
-            here, you can save an encrypted copy to your account. The Android
-            vault remains offline; recovery storage is a separate, optional web
-            service.
+            MuteVault shows a recovery key once during setup. After{" "}
+            <Link href="/login?next=/account">signing in</Link> here, you can
+            save an encrypted copy to your website account. The Android vault
+            remains offline. The website copy is not a backup of your logins
+            and does not move the phone. Keep an offline copy as well. If the
+            website is unavailable, the copy you hold is the one that still
+            works. Fingerprint is this phone only and is turned off after a
+            restore.
           </p>
         </div>
         <Link className="button recovery-action" href="/login?next=/account">
@@ -217,12 +272,66 @@ export default function Home() {
         </Link>
       </section>
 
+      <section className="utility-section" id="compare">
+        <div className="utility-heading">
+          <h2>MuteVault and cloud password managers.</h2>
+          <p>
+            A cloud password manager keeps a copy for you and signs your
+            devices into it. That suits autofill across platforms and a reset
+            you can do in a browser. It also means a copy of the vault exists
+            off the phone, and the app needs a network. MuteVault is the other
+            arrangement: the phone is the vault, you carry the backup, and a
+            lost master password, recovery key, and file together are final.
+          </p>
+        </div>
+        <div className="compare-wrap">
+          <table className="compare-table">
+            <caption>MuteVault compared with a typical cloud password manager</caption>
+            <thead>
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">MuteVault</th>
+                <th scope="col">Typical cloud password manager</th>
+              </tr>
+            </thead>
+            <tbody>
+              {compareRows.map(([topic, local, cloud]) => (
+                <tr key={topic}>
+                  <th scope="row">{topic}</th>
+                  <td>{local}</td>
+                  <td>{cloud}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="utility-section" id="faq">
+        <div className="utility-heading">
+          <h2>Questions about the offline vault.</h2>
+          <p>
+            The Android app is free, offline, and not on the Play Store. The
+            website account is separate. Read the{" "}
+            <Link href="/terms">terms</Link> before you save a recovery key.
+          </p>
+        </div>
+        <div className="faq-list">
+          {faqs.map((item) => (
+            <article key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="closing-section">
         <div className="closing-lines" aria-hidden="true" />
-        <p className="closing-mark">BitVault / Android / Free access</p>
+        <p className="closing-mark">MuteVault / Android / Free access</p>
         <h2>Put your passwords somewhere the internet cannot reach.</h2>
         <Link className="button button-primary" href="/login">
-          Get BitVault free
+          Get MuteVault free
           <Arrow />
         </Link>
       </section>

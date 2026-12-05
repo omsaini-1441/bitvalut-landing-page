@@ -60,7 +60,7 @@ export default async function AccountPage() {
       <main className="account-page">
         <header className="account-nav">
           <Link href="/" className="auth-wordmark">
-            BitVault
+            MuteVault
           </Link>
           <span>Your account</span>
           {user ? <a href="/auth/signout">Sign out</a> : null}
@@ -71,14 +71,14 @@ export default async function AccountPage() {
             <span className="document-serial">Account · Android</span>
             <h1>Download, then save the key.</h1>
             <p>
-              This website account is only for downloading BitVault and holding
+              This website account is only for downloading MuteVault and holding
               a copy of the recovery key. The app creates that key during
               setup. The vault itself stays on the phone and is not synced
               here.
             </p>
             {configured ? (
               <a className="button button-primary download-button" href="/api/download">
-                Download BitVault APK
+                Download MuteVault APK
               </a>
             ) : (
               <div className="auth-message auth-message-error">
@@ -102,7 +102,7 @@ export default async function AccountPage() {
             <span className="document-serial">Recovery key · This account only</span>
             <h2>After you install, save the key here.</h2>
             <p>
-              BitVault shows the recovery key once on the phone. We do not
+              MuteVault shows the recovery key once on the phone. We do not
               create it. Paste the key, download it as a text file, or choose
               that same file later. Only this signed-in account can open the
               stored copy.

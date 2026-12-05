@@ -1,51 +1,74 @@
 import Home from "./home";
+import { faqs } from "@/lib/faq";
 import { getSiteUrl } from "@/lib/env";
+import { site as brand } from "@/lib/site";
 import type { Metadata } from "next";
-
-const description =
-  "An Android password manager with no internet permission. Keep logins local, move them in one encrypted vault file, and protect your recovery key.";
-
-const site = getSiteUrl().replace(/\/$/, "");
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: `${site}/`,
+    canonical: "/",
     types: {
       "text/plain": "/llms.txt",
     },
   },
-  description,
+  openGraph: {
+    url: "/",
+  },
 };
 
 export default function Page() {
+  const origin = getSiteUrl().replace(/\/$/, "");
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": `${origin}/#organization`,
+        name: brand.operator,
+        url: origin,
+        brand: {
+          "@type": "Brand",
+          name: brand.product,
+        },
+      },
+      {
         "@type": "WebSite",
-        name: "BitVault",
-        url: site,
-        description,
-        publisher: { "@type": "Organization", name: "Bonfire" },
+        name: brand.product,
+        url: origin,
+        description: brand.description,
+        publisher: { "@id": `${origin}/#organization` },
       },
       {
         "@type": "SoftwareApplication",
-        name: "BitVault",
+        name: brand.product,
         applicationCategory: "SecurityApplication",
         operatingSystem: "Android",
-        url: site,
-        description,
+        url: origin,
+        description: brand.description,
         offers: {
           "@type": "Offer",
           price: "0",
           priceCurrency: "USD",
         },
+        publisher: { "@id": `${origin}/#organization` },
         featureList: [
           "No Android INTERNET permission",
           "Vault stored only on the phone",
           "Encrypted .vault file for moving phones",
-          "Recovery key created by the app, with an optional encrypted copy on the website account",
+          "Recovery key created by the app, with an optional AES-256-GCM copy on the website account",
+          "Free APK, not listed on the Play Store",
         ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };

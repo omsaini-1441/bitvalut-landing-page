@@ -1,4 +1,5 @@
 import { getIndexableOrigin, getSiteUrl } from "@/lib/env";
+import { site } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
@@ -24,9 +25,6 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description =
-  "An Android password manager with no internet permission. Keep logins local, move them in one encrypted vault file, and protect your recovery key.";
-
 export const viewport: Viewport = {
   themeColor: "#F7F7F4",
 };
@@ -34,11 +32,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "BitVault — Offline password manager for Android",
-    template: "%s — BitVault",
+    default: site.title,
+    template: "%s — MuteVault",
   },
-  description,
-  applicationName: "BitVault",
+  description: site.description,
+  applicationName: site.product,
   verification: {
     google: "qlbvpUGbSsnmwoitNM22KxBLPogR6aJL4oWn3DXVyL4",
   },
@@ -52,24 +50,25 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "BitVault — Offline password manager for Android",
-    description,
-    siteName: "BitVault",
+    title: site.title,
+    description: site.description,
+    siteName: site.product,
     type: "website",
     locale: "en_US",
+    url: "/",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Passwords with nowhere to leak.",
+        alt: "MuteVault. Your passwords, on silent.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BitVault — Offline password manager for Android",
-    description,
+    title: site.title,
+    description: site.description,
     images: ["/og.png"],
   },
   robots: getIndexableOrigin() ? undefined : { index: false },

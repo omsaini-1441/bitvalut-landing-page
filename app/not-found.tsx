@@ -6,7 +6,7 @@ export default function NotFound() {
     <div className="document-shell">
       <main className="status-page">
         <Link className="auth-wordmark" href="/">
-          BitVault
+          MuteVault
         </Link>
         <p className="document-serial">Missing document · 404</p>
         <h1>This page is not on file.</h1>
@@ -16,7 +16,7 @@ export default function NotFound() {
         </p>
         <div className="status-actions">
           <Link className="button button-primary" href="/">
-            Back to BitVault
+            Back to MuteVault
           </Link>
           <Link className="text-link" href="/login">
             Sign in

@@ -10,7 +10,7 @@ import { redirect } from "next/navigation";
 export const metadata: Metadata = {
   title: "Sign in",
   description:
-    "Sign in to download BitVault for Android. The website account does not sync the vault.",
+    "Sign in to download MuteVault for Android. The website account does not sync the vault.",
   alternates: { canonical: "/login" },
   robots: { index: false, follow: false },
 };
@@ -30,14 +30,14 @@ export default async function LoginPage({
     <div className="document-shell">
     <main className="auth-page">
       <Link className="auth-wordmark" href="/">
-        BitVault
+        MuteVault
       </Link>
       <section className="auth-certificate">
         <div className="auth-copy">
-          <span className="document-serial">Access document · BV-FREE</span>
+          <span className="document-serial">Access document · MV-FREE</span>
           <h1>Claim your free copy.</h1>
           <p>
-            Sign in with Google or your email and password to download BitVault.
+            Sign in with Google or your email and password to download MuteVault.
             Your account records the download and gives you
             an optional place to protect your recovery key. It does not sync
             or contain your Android vault.

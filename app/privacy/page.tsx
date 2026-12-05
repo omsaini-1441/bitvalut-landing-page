@@ -4,13 +4,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const description =
-  "What the BitVault website collects, what the Android app does not send, and how optional recovery-key storage works.";
+  "What the MuteVault website collects, what the Android app does not send, and how optional recovery-key storage works.";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy policy — BitVault", description },
+  openGraph: { title: "Privacy policy — MuteVault", description, url: "/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         <li>
           <strong>Recovery key, only if you paste one.</strong> You can save
           the recovery key the Android app showed you. We store it
-          envelope-encrypted. The database does not store the plaintext key.
+          envelope-encrypted with AES-256-GCM. The database does not store the plaintext key.
           The key that can unwrap that encryption is held on our server, so
           after you sign in the server can decrypt the recovery key and show it
           to you. This is not zero-knowledge storage.
