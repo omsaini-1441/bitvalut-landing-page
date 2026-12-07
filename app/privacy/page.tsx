@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/legal-page";
+import { buildPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,12 +7,11 @@ import Link from "next/link";
 const description =
   "What the MuteVault website collects, what the Android app does not send, and how optional recovery-key storage works.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy policy",
   description,
-  alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy policy — MuteVault", description, url: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

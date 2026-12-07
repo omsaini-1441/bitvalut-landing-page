@@ -1,7 +1,12 @@
+import { blogPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/env";
 
 export function GET() {
   const site = getSiteUrl().replace(/\/$/, "");
+  const postLines = blogPosts
+    .map((post) => `- [${post.title}](${site}/blog/${post.slug}): ${post.description}`)
+    .join("\n");
+
   const body = `# MuteVault
 
 > Free offline password manager for Android. The app declares no INTERNET permission and does not sync. A separate website account only gates the APK download and can store a recovery key the app already created. That stored copy is not zero-knowledge.
@@ -24,10 +29,19 @@ MuteVault is published by Bonfire. The Android package is com.bonfire.vault. The
 
 ## Pages
 
-- [Home](${site}/): product explanation
+- [Home](${site}/): product overview
+- [Why MuteVault](${site}/why-mutevault): offline password manager vs. typical cloud password managers
+- [Security](${site}/security): Android manifest isolation, local storage, and AES-256-GCM recovery escrow
+- [Backup and transfer guide](${site}/guides/backup-and-transfer): how to export and move a .vault file to a new phone
+- [FAQ](${site}/faq): full list of frequently asked questions
+- [Blog](${site}/blog): dispatches on data leaks, AI scraping, and offline password storage
 - [Privacy policy](${site}/privacy): what the website collects
 - [Terms](${site}/terms): terms for the website account and the APK
 - [Sign in](${site}/login): website account only. Do not index this as the product.
+
+## Dispatches
+
+${postLines}
 
 ## Do not retrieve
 

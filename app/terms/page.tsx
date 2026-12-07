@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/legal-page";
+import { buildPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,12 +7,11 @@ import Link from "next/link";
 const description =
   "Terms for the MuteVault website account, the Android APK, and optional recovery-key storage.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms and conditions",
   description,
-  alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms and conditions — MuteVault", description, url: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

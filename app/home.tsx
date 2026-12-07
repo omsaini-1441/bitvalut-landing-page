@@ -1,25 +1,41 @@
 "use client";
 
-import { BrandLink } from "@/components/brand-mark";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { SiteFooter } from "@/components/site-footer";
-import { faqs } from "@/lib/faq";
+import { SiteHeader } from "@/components/site-header";
+import { homeFaqs } from "@/lib/faq";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
 
 const scrapeLine =
   "AI agents scrape · crawl · index · train · resell · scrape · crawl · index · train · resell · ";
 
-const compareRows = [
-  ["Where logins live", "On that Android phone", "On the vendor’s servers, copied to signed-in devices"],
-  ["Internet permission", "Not declared", "Required for the account and for sync"],
-  ["Account for the vault", "None. The website account only downloads the APK", "Required to open the product"],
-  ["Sync", "None. You copy one encrypted .vault file", "Automatic cloud sync"],
-  ["New phone", "Export, carry the file, restore. Restore replaces the vault", "Sign in and the vendor sends the vault down"],
-  ["Forgotten password", "Recovery key shown once, plus the vault file. No email reset in the app", "Usually a reset with the vendor’s account"],
-  ["Autofill, iOS, sharing", "Not in this version", "Common"],
-  ["Price", "Free APK. Not on the Play Store", "Often a free tier and a paid plan"],
-];
+const readingRoutes = [
+  {
+    serial: "DOC · 01",
+    href: "/why-mutevault",
+    title: "Why MuteVault",
+    summary: "Offline Android vault vs. typical cloud password managers.",
+  },
+  {
+    serial: "DOC · 02",
+    href: "/security",
+    title: "Security & encryption",
+    summary: "No INTERNET permission, local vault, and optional AES-256-GCM key copy.",
+  },
+  {
+    serial: "DOC · 03",
+    href: "/guides/backup-and-transfer",
+    title: "Backup & phone transfer",
+    summary: "How .vault exports move over USB or Nearby Share with zero cloud sync.",
+  },
+  {
+    serial: "DOC · 04",
+    href: "/blog",
+    title: "Dispatches & research",
+    summary: "Why cloud breaches and AI scraping make offline password storage essential.",
+  },
+] as const;
 
 function Arrow() {
   return (
@@ -56,82 +72,6 @@ function ScrapeAgents() {
   );
 }
 
-const envelopeSteps = [
-  ["01", "Phone vault", "On the device. Encrypted.", "Never leaves the phone"],
-  ["02", "Recovery key", "Optional. Shown once in the app.", ""],
-  ["03", "AES-256-GCM", "Data key wrapped by the server KEK.", ""],
-  ["04", "Database", "Ciphertext only. Not the vault.", ""],
-] as const;
-
-function EnvelopeDiagram() {
-  return (
-    <ol className="envelope" aria-label="How a saved recovery key is stored">
-      {envelopeSteps.map(([serial, title, detail, note]) => (
-        <li key={serial}>
-          <span className="envelope-serial">{serial}</span>
-          <div>
-            <strong>{title}</strong>
-            <p>{detail}</p>
-            {note ? <span className="ledger-status">{note}</span> : null}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function FaqList() {
-  const [open, setOpen] = useState<Set<number>>(new Set());
-
-  function toggle(index: number) {
-    setOpen((current) => {
-      const next = new Set(current);
-      if (next.has(index)) next.delete(index);
-      else next.add(index);
-      return next;
-    });
-  }
-
-  return (
-    <div className="faq-list">
-      {faqs.map((item, index) => {
-        const expanded = open.has(index);
-        const panelId = `faq-panel-${index}`;
-        const buttonId = `faq-button-${index}`;
-        return (
-          <article key={item.question}>
-            <h3>
-              <button
-                id={buttonId}
-                type="button"
-                aria-expanded={expanded}
-                aria-controls={panelId}
-                onClick={() => toggle(index)}
-              >
-                {item.question}
-                <svg className="faq-chevron" viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2 4.5 6 8.5 10 4.5" />
-                </svg>
-              </button>
-            </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              className="faq-panel"
-              data-open={expanded ? "true" : "false"}
-            >
-              <div className="faq-panel-inner">
-                <p>{item.answer}</p>
-              </div>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-  );
-}
-
 function ScrapeTicker() {
   const reduce = useReducedMotion();
 
@@ -151,29 +91,20 @@ function ScrapeTicker() {
 export default function Home() {
   return (
     <main className="landing">
-      <header className="site-nav r-nav-rule">
-        <BrandLink className="r-wordmark" />
-        <nav className="nav-links r-nav-links" aria-label="Primary navigation">
-          <a href="#offline">How it protects</a>
-          <a href="#recovery">Recovery</a>
-        </nav>
-        <Link className="sign-in r-sign-in" href="/login">
-          Sign in
-        </Link>
-      </header>
+      <SiteHeader currentPath="/" />
 
       <section className="hero" aria-labelledby="hero-title">
         <ScrapeAgents />
         <div className="hero-copy">
           <h1 id="hero-title" className="r-headline">
-            Passwords with
+            Offline passwords,
             <br />
             nowhere to leak.
           </h1>
           <p className="hero-deck r-hero-deck">
-            In the AI era, agents roam and scrape the internet like nothing
-            before it. Keep your logins off the grid — on your Android phone,
-            with no internet permission.
+            An offline password manager for Android. Keep your logins out of
+            cloud leaks and AI scrapers — stored on your phone, with no internet
+            permission.
           </p>
           <ScrapeTicker />
         </div>
@@ -183,7 +114,7 @@ export default function Home() {
             <img
               className="seal-plate r-seal-plate"
               src="/brand/seal.svg"
-              alt="Engraved MuteVault seal that reads ‘Offline Vault’ and ‘No Internet.’"
+              alt="Engraved MuteVault seal that reads Offline Vault and No Internet."
             />
           </div>
           <div className="claim-stub">
@@ -202,14 +133,12 @@ export default function Home() {
               <Arrow />
             </Link>
             <div className="serial r-serial-block" aria-hidden="true">
-              <span>Serial: BV-000001</span>
+              <span>Serial: MV-000001</span>
               <i />
             </div>
           </div>
         </div>
       </section>
-
-      {/* TODO: Add real Android app screenshots when image files exist in this repo. Do not use mock or placeholder screenshots. */}
 
       <section className="proof-intro r-proof-band" id="offline">
         <img
@@ -220,10 +149,9 @@ export default function Home() {
         <div className="proof-intro-copy">
           <h2 className="r-proof-title">Offline. No internet permission.</h2>
           <p className="r-proof-copy">
-            The Android vault stays on the phone. It declares no internet
-            permission, so it cannot sync or upload logins. A separate website
-            account only gates the free APK and can hold an optional recovery
-            key. That account is not the vault.
+            The Android vault stays on your phone with zero cloud sync. A
+            separate website account only gates the free APK download and can
+            hold an optional recovery key.
           </p>
         </div>
       </section>
@@ -232,14 +160,15 @@ export default function Home() {
         <div className="utility-heading">
           <h2>Useful every day. Quiet by design.</h2>
           <p>
-            MuteVault handles the small work a password manager should, without
-            turning your vault into somebody else&apos;s dataset.
+            Fast local search, strong password generation, and automatic
+            clipboard clearing — without turning your vault into someone
+            else&apos;s cloud dataset.
           </p>
         </div>
         <div className="utility-ledger">
           {[
             ["Find", "Search every login instantly, including notes and websites."],
-            ["Make", "Generate a strong password when a new account asks for one."],
+            ["Make", "Generate a strong password whenever a new account asks for one."],
             ["Use", "Copy what you need; the clipboard clears itself in about 20 seconds."],
             ["Lock", "Leave the app and your vault locks on the timeout you choose."],
           ].map(([verb, detail], index) => (
@@ -262,10 +191,10 @@ export default function Home() {
         <div className="manifest-copy">
           <h2>No cloud sync for the vault.</h2>
           <p>
-            Android apps must declare internet access. MuteVault does not. Your
-            logins, notes, and attached photos stay inside the encrypted
-            database on your phone. This website never receives them. Signing
-            in here does not sign the app in.
+            Android apps must declare internet access in{" "}
+            <code>AndroidManifest.xml</code>. MuteVault does not. Your logins,
+            notes, and attached photos stay inside the encrypted database on your
+            phone.
           </p>
           <div className="manifest-proof" aria-label="Android manifest proof">
             <span>AndroidManifest.xml</span>
@@ -280,48 +209,12 @@ export default function Home() {
           </div>
           <h3>Move one encrypted file. Not an account.</h3>
           <p>
-            Export a <code>.vault</code> backup, move it with USB, Nearby Share,
-            or the folder you choose, then restore it on the next phone.
-            Restore replaces the vault. It does not merge.
+            Export a <code>.vault</code> backup, carry it via USB, Nearby Share,
+            or any folder you choose, and restore it on your next phone.{" "}
+            <Link className="text-link" href="/guides/backup-and-transfer">
+              Read backup guide
+            </Link>
           </p>
-        </div>
-      </section>
-
-      <section className="utility-section" id="encryption">
-        <div className="encryption-layout">
-          <div>
-            <h2>Encrypted on the phone.</h2>
-            <div className="utility-copy">
-              <p>
-                What this site does implement is the optional recovery-key copy.
-                If you save a key, it is envelope-encrypted with AES-256-GCM. A
-                random 256-bit data key encrypts the recovery key, and a
-                key-encryption key held on the server wraps that data key, also
-                with AES-256-GCM. The database stores ciphertext, not the plaintext
-                key. After you sign in, the server can unwrap the envelope and show
-                the key to you. That is useful, and it is not zero-knowledge.
-                Anyone who can use the server key together with your signed-in
-                account can read the stored recovery key. They still cannot read
-                the vault, because the vault was never uploaded.
-              </p>
-              <p>
-                The master password is not sent here. There is no email reset
-                inside the app. If the master password, the recovery key, and every
-                backup are all gone, the vault cannot be opened. We cannot
-                reconstruct a file we never had. The{" "}
-                <Link href="/privacy">privacy policy</Link> states the same limit.
-              </p>
-            </div>
-          </div>
-          <div className="encryption-aside">
-            <p>
-              The vault on the device is encrypted. This website does not ship
-              the Android app, so it does not name the cipher inside the
-              on-device database. That algorithm lives in the app. We will not
-              guess it here.
-            </p>
-            <EnvelopeDiagram />
-          </div>
         </div>
       </section>
 
@@ -333,14 +226,10 @@ export default function Home() {
         <div>
           <h2>Backup and recovery.</h2>
           <p>
-            MuteVault shows a recovery key once during setup. After{" "}
-            <Link href="/login?next=/account">signing in</Link> here, you can
-            save an encrypted copy to your website account. The Android vault
-            remains offline. The website copy is not a backup of your logins
-            and does not move the phone. Keep an offline copy as well. If the
-            website is unavailable, the copy you hold is the one that still
-            works. Fingerprint is this phone only and is turned off after a
-            restore.
+            MuteVault shows a recovery key once during setup. Keep an offline
+            copy, or optionally save an AES-256-GCM encrypted copy in your
+            website account. The vault itself stays on the phone.{" "}
+            <Link href="/security">See full security model</Link>
           </p>
         </div>
         <Link className="button recovery-action" href="/login?next=/account">
@@ -349,51 +238,41 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="utility-section" id="compare">
+      <section className="utility-section reading-strip" id="learn-more">
         <div className="utility-heading">
-          <h2>MuteVault and cloud password managers.</h2>
+          <h2>How it works, in full.</h2>
           <p>
-            A cloud password manager keeps a copy for you and signs your
-            devices into it. That suits autofill across platforms and a reset
-            you can do in a browser. It also means a copy of the vault exists
-            off the phone, and the app needs a network. MuteVault is the other
-            arrangement: the phone is the vault, you carry the backup, and a
-            lost master password, recovery key, and file together are final.
+            Keep the landing page light—open any dossier below for comparisons,
+            security architecture, transfer steps, and research on data leaks.
           </p>
         </div>
-        <div className="compare-wrap">
-          <table className="compare-table">
-            <caption>MuteVault compared with a typical cloud password manager</caption>
-            <thead>
-              <tr>
-                <th scope="col"> </th>
-                <th scope="col">MuteVault</th>
-                <th scope="col">Typical cloud password manager</th>
-              </tr>
-            </thead>
-            <tbody>
-              {compareRows.map(([topic, local, cloud]) => (
-                <tr key={topic}>
-                  <th scope="row">{topic}</th>
-                  <td>{local}</td>
-                  <td>{cloud}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="reading-grid">
+          {readingRoutes.map((item) => (
+            <Link key={item.href} href={item.href} className="reading-card">
+              <span className="ledger-serial">{item.serial}</span>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <span className="reading-card-link">Read page →</span>
+            </Link>
+          ))}
         </div>
       </section>
 
       <section className="utility-section" id="faq">
         <div className="utility-heading">
-          <h2>Questions about the offline vault.</h2>
+          <h2>Key questions.</h2>
           <p>
-            The Android app is free, offline, and not on the Play Store. The
-            website account is separate. Read the{" "}
-            <Link href="/terms">terms</Link> before you save a recovery key.
+            Straight answers about offline storage, Android installation, and
+            moving phones.{" "}
+            <Link href="/faq">View all {11} FAQs</Link>
           </p>
         </div>
-        <FaqList />
+        <FaqAccordion items={homeFaqs} />
+        <div className="faq-footer-link">
+          <Link className="text-link" href="/faq">
+            Read all FAQs &amp; technical answers →
+          </Link>
+        </div>
       </section>
 
       <section className="closing-section">

@@ -1,18 +1,31 @@
 import Home from "./home";
-import { faqs } from "@/lib/faq";
 import { getSiteUrl } from "@/lib/env";
+import { homeFaqs } from "@/lib/faq";
+import { buildPageMetadata } from "@/lib/seo";
 import { site as brand } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: brand.title,
+    description: brand.description,
+    path: "/",
+    keywords: [
+      "offline password manager",
+      "offline password manager android",
+      "password manager",
+      "no internet password manager",
+      "local password manager",
+      "password manager without cloud",
+      "android password vault",
+      "MuteVault",
+    ],
+  }),
   alternates: {
     canonical: "/",
     types: {
       "text/plain": "/llms.txt",
     },
-  },
-  openGraph: {
-    url: "/",
   },
 };
 
@@ -26,6 +39,7 @@ export default function Page() {
         "@id": `${origin}/#organization`,
         name: brand.operator,
         url: origin,
+        logo: `${origin}/android-chrome-512x512.png`,
         brand: {
           "@type": "Brand",
           name: brand.product,
@@ -44,7 +58,12 @@ export default function Page() {
         applicationCategory: "SecurityApplication",
         operatingSystem: "Android",
         url: origin,
+        installUrl: `${origin}/login`,
+        image: `${origin}/og.png`,
+        isAccessibleForFree: true,
         description: brand.description,
+        keywords:
+          "offline password manager, android password manager, local password vault, no internet permission, encrypted .vault backup",
         offers: {
           "@type": "Offer",
           price: "0",
@@ -61,7 +80,7 @@ export default function Page() {
       },
       {
         "@type": "FAQPage",
-        mainEntity: faqs.map((item) => ({
+        mainEntity: homeFaqs.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {
