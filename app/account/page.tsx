@@ -7,6 +7,7 @@ import {
 import { getServerConfig } from "@/lib/env.server";
 import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
+import { BrandLink } from "@/components/brand-mark";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -59,9 +60,7 @@ export default async function AccountPage() {
     <div className="document-shell">
       <main className="account-page">
         <header className="account-nav">
-          <Link href="/" className="auth-wordmark">
-            MuteVault
-          </Link>
+          <BrandLink className="auth-wordmark" />
           <span>Your account</span>
           {user ? <a href="/auth/signout">Sign out</a> : null}
         </header>

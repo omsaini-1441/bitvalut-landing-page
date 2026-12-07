@@ -1,6 +1,7 @@
 "use client";
 
 import { SiteFooter } from "@/components/site-footer";
+import { BrandLink } from "@/components/brand-mark";
 import Link from "next/link";
 
 export default function ErrorPage({
@@ -12,9 +13,7 @@ export default function ErrorPage({
   return (
     <div className="document-shell">
       <main className="status-page">
-        <Link className="auth-wordmark" href="/">
-          MuteVault
-        </Link>
+        <BrandLink className="auth-wordmark" />
         <p className="document-serial">Interrupted document</p>
         <h1>This page did not finish loading.</h1>
         <p>

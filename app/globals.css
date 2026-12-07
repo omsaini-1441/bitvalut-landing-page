@@ -2,6 +2,7 @@
   --ivory: #f7f7f4;
   --white: #ffffff;
   --navy: #0b1b42;
+  --brand-navy: #102340;
   --navy-deep: #07142f;
   --cobalt: #315da8;
   --cobalt-deep: #274c88;
@@ -100,13 +101,14 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  font-family: var(--font-label), sans-serif;
-  font-size: 1.8rem;
+  gap: 0.625rem;
+  width: fit-content;
+  color: var(--brand-navy);
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.025em;
 }
 
 .brand-mark {
@@ -114,6 +116,10 @@ a {
   height: 1.7rem;
   display: block;
   flex-shrink: 0;
+}
+
+.brand-mark--light {
+  color: var(--white);
 }
 
 .nav-links {
@@ -145,11 +151,6 @@ a {
   gap: 0.7rem;
   font-weight: 650;
   font-size: 1.2rem;
-}
-
-.sign-in .brand-mark {
-  width: 1.15rem;
-  height: 1.15rem;
 }
 
 .hero {
@@ -801,12 +802,7 @@ a {
 }
 
 .auth-wordmark {
-  display: inline-block;
-  font-family: var(--font-label), sans-serif;
   font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
 }
 
 .auth-certificate,
@@ -1378,6 +1374,15 @@ a {
   .site-nav {
     grid-template-columns: 1fr auto;
     padding: 0 1rem;
+  }
+
+  .site-nav .brand {
+    font-size: 1.5rem;
+  }
+
+  .site-nav .brand-mark {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .nav-links {

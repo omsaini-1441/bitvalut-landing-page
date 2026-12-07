@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-    <polygon points="43.48,4.28 59.72,20.52 59.72,43.48 43.48,59.72 20.52,59.72 4.28,43.48 4.28,20.52 20.52,4.28" fill="#0B1B42"/>
-    <g fill="#F7F7F4">
-  <rect x="13.5" y="14" width="7.5" height="36"/>
-  <path d="M21 14h13.5l6.5 6.5v5L34.5 31H21Z"/>
-  <path d="M21 34h15.5l6.5 6.5V47H21Z"/>
-  <path d="M37 14.5h8.5L54 32l-8.5 17.5H37L46.5 32Z"/>
-</g>
-    
-    
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>MuteVault</title>
+  <rect width="64" height="64" rx="14" fill="#102340"/>
+  <path fill="#FFFFFF" transform="translate(10 10) scale(1.375)" d="M1,2 H7 L16.5,10.5 L25,2 H31 V13.5 H25 V8.6 L16.5,17 L7,8.6 V18.5 L1,24 Z M8,15.5 H13.5 L18.5,23.5 L24.5,15.5 H31 L20,30 H17 Z"/>
+</svg>

@@ -4,6 +4,7 @@ import { accountDestination } from "@/lib/auth-redirect";
 import { getPublicSupabaseConfig } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
+import { BrandLink } from "@/components/brand-mark";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -29,9 +30,7 @@ export default async function LoginPage({
   return (
     <div className="document-shell">
     <main className="auth-page">
-      <Link className="auth-wordmark" href="/">
-        MuteVault
-      </Link>
+      <BrandLink className="auth-wordmark" />
       <section className="auth-certificate">
         <div className="auth-copy">
           <span className="document-serial">Access document · MV-FREE</span>

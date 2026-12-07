@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
+import { BrandLink } from "@/components/brand-mark";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -15,9 +16,7 @@ export function LegalPage({
   return (
     <div className="document-shell">
       <main className="legal-page">
-        <Link className="auth-wordmark" href="/">
-          MuteVault
-        </Link>
+        <BrandLink className="auth-wordmark" />
         <article className="legal-document">
           <p className="document-serial">{serial}</p>
           <h1>{title}</h1>

@@ -2,7 +2,7 @@ import { SiteFooter } from "@/components/site-footer";
 import ResetForm from "./reset-form";
 import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BrandLink } from "@/components/brand-mark";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
@@ -18,9 +18,7 @@ export default async function ResetPasswordPage() {
   return (
     <div className="document-shell">
       <main className="auth-page">
-        <Link className="auth-wordmark" href="/">
-          MuteVault
-        </Link>
+        <BrandLink className="auth-wordmark" />
         <section className="auth-certificate">
           <div className="auth-copy">
             <span className="document-serial">Access document · Password</span>

@@ -1,13 +1,12 @@
 import { SiteFooter } from "@/components/site-footer";
+import { BrandLink } from "@/components/brand-mark";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
     <div className="document-shell">
       <main className="status-page">
-        <Link className="auth-wordmark" href="/">
-          MuteVault
-        </Link>
+        <BrandLink className="auth-wordmark" />
         <p className="document-serial">Missing document · 404</p>
         <h1>This page is not on file.</h1>
         <p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandMark } from "@/components/brand-mark";
+import { BrandLink } from "@/components/brand-mark";
 import { SiteFooter } from "@/components/site-footer";
 import { faqs } from "@/lib/faq";
 import { motion, useReducedMotion } from "framer-motion";
@@ -152,17 +152,13 @@ export default function Home() {
   return (
     <main className="landing">
       <header className="site-nav r-nav-rule">
-        <Link className="brand r-wordmark" href="/" aria-label="MuteVault home">
-          <BrandMark />
-          <span>MuteVault</span>
-        </Link>
+        <BrandLink className="r-wordmark" />
         <nav className="nav-links r-nav-links" aria-label="Primary navigation">
           <a href="#offline">How it protects</a>
           <a href="#recovery">Recovery</a>
         </nav>
         <Link className="sign-in r-sign-in" href="/login">
           Sign in
-          <BrandMark />
         </Link>
       </header>
 

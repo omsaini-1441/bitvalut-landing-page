@@ -90,7 +90,9 @@ Ivory and navy carry the page. Cobalt is the only brand accent. Silver is for me
 
 ## Typography
 
-**Headline and wordmark:** Barlow and Barlow Condensed
+**Headlines and labels:** Barlow and Barlow Condensed
+
+**Wordmark:** Barlow Bold, mixed case, with the MV monogram in brand navy (#102340)
 **Body:** Barlow
 **Serials:** IBM Plex Mono
 
