@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { passwordError } from "@/lib/auth/password";
 import { createClient } from "@/lib/supabase/client";
 import { FormEvent, useState } from "react";
@@ -26,6 +27,7 @@ export default function LoginForm({
   async function signInWithGoogle() {
     const supabase = createClient();
     if (!supabase) return;
+    trackEvent("auth_start", { method: "google" });
     setStatus("loading");
     setMessage("");
     const { data, error } = await supabase.auth.signInWithOAuth({
@@ -47,6 +49,7 @@ export default function LoginForm({
     event.preventDefault();
     const supabase = createClient();
     if (!supabase) return;
+    trackEvent("auth_start", { method: "email_signin" });
     setStatus("loading");
     setMessage("");
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -68,6 +71,7 @@ export default function LoginForm({
   async function createAccount() {
     const supabase = createClient();
     if (!supabase) return;
+    trackEvent("auth_start", { method: "email_signup" });
     setStatus("loading");
     setMessage("");
     const rejected = passwordError(password);

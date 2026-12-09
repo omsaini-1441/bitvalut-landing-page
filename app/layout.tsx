@@ -1,3 +1,4 @@
+import { SiteAnalytics } from "@/components/site-analytics";
 import { getIndexableOrigin, getSiteUrl } from "@/lib/env";
 import { site } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
@@ -79,9 +80,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
   return (
     <html lang="en">
-      <body className={`${body.variable} ${label.variable} ${mono.variable} ${body.className}`}>{children}</body>
+      <body className={`${body.variable} ${label.variable} ${mono.variable} ${body.className}`}>
+        {children}
+        <SiteAnalytics gaId={gaId} />
+      </body>
     </html>
   );
 }

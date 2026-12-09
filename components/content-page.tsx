@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { TrackedCtaLink } from "@/components/tracked-cta-link";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -67,12 +68,16 @@ export function ContentPage({
               phone—never synced to a cloud server.
             </p>
           </div>
-          <Link className="button button-primary" href="/login">
+          <TrackedCtaLink
+            className="button button-primary"
+            href="/login"
+            location={`editorial_cta:${currentPath}`}
+          >
             Get MuteVault free
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M3 10h13M11 5l5 5-5 5" />
             </svg>
-          </Link>
+          </TrackedCtaLink>
         </section>
 
         {related && related.length > 0 ? (

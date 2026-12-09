@@ -44,10 +44,13 @@ export default function PrivacyPage() {
           Your Android vault uses a separate master password.
         </li>
         <li>
-          <strong>Session.</strong> A signed-in visit uses cookies that keep
-          the session. They are required to know who is downloading and who may
-          open a saved recovery key. We do not use advertising or analytics
-          cookies.
+          <strong>Session &amp; measurement.</strong> A signed-in visit uses
+          cookies that keep the session. On public marketing and sign-in pages,
+          the website also runs Google Analytics 4 (which may set measurement
+          cookies) with Google Signals and ad personalization disabled, plus
+          cookieless Vercel Web Analytics for aggregate traffic counts. Google
+          Analytics is not loaded on your account or recovery-key screens. We
+          do not use advertising cookies.
         </li>
         <li>
           <strong>Download record.</strong> When you download the APK we store
@@ -96,11 +99,19 @@ export default function PrivacyPage() {
           the usual download request details, such as IP address. It does not
           receive your vault or recovery key from us.
         </li>
+        <li>
+          <strong>Analytics providers (website only).</strong> Vercel Web
+          Analytics measures aggregate pageviews and button clicks without
+          third-party cookies. Google Analytics 4 measures public page traffic,
+          referrals, and sign-in button clicks with ad personalization turned
+          off; it is excluded from account and recovery-key pages. Neither
+          service ever receives your Android vault, master password, or
+          recovery key.
+        </li>
       </ul>
       <p>
-        The host that serves this website may keep ordinary server logs, such
-        as IP address and requested path, for security and operations. We do
-        not run a separate analytics product.
+        The host that serves this website may also keep ordinary server logs,
+        such as IP address and requested path, for security and operations.
       </p>
 
       <h2>How long we keep it</h2>

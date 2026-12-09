@@ -4,6 +4,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { homeFaqs } from "@/lib/faq";
+import { trackEvent } from "@/lib/analytics";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
@@ -128,7 +129,11 @@ export default function Home() {
                 or with email
               </span>
             </div>
-            <Link className="button button-stamp r-stub-cta" href="/login">
+            <Link
+              className="button button-stamp r-stub-cta"
+              href="/login"
+              onClick={() => trackEvent("cta_click", { location: "hero_stub", destination: "/login" })}
+            >
               Get MuteVault free
               <Arrow />
             </Link>
@@ -232,7 +237,13 @@ export default function Home() {
             <Link href="/security">See full security model</Link>
           </p>
         </div>
-        <Link className="button recovery-action" href="/login?next=/account">
+        <Link
+          className="button recovery-action"
+          href="/login?next=/account"
+          onClick={() =>
+            trackEvent("cta_click", { location: "home_recovery", destination: "/login?next=/account" })
+          }
+        >
           Protect my recovery key
           <Arrow />
         </Link>
@@ -279,7 +290,11 @@ export default function Home() {
         <div className="closing-lines" aria-hidden="true" />
         <p className="closing-mark">MuteVault / Android / Free access</p>
         <h2>Put your passwords somewhere the internet cannot reach.</h2>
-        <Link className="button button-primary" href="/login">
+        <Link
+          className="button button-primary"
+          href="/login"
+          onClick={() => trackEvent("cta_click", { location: "home_closing", destination: "/login" })}
+        >
           Get MuteVault free
           <Arrow />
         </Link>
