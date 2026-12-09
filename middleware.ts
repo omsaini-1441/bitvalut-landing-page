@@ -6,7 +6,8 @@ export async function middleware(request: NextRequest) {
   if (
     request.nextUrl.pathname === "/sitemap.xml" ||
     request.nextUrl.pathname === "/robots.txt" ||
-    request.nextUrl.pathname === "/llms.txt"
+    request.nextUrl.pathname === "/llms.txt" ||
+    request.nextUrl.pathname === "/llms-full.txt"
   ) {
     return NextResponse.next();
   }
@@ -66,6 +67,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|llms.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|llms.txt|llms-full.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

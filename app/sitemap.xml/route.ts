@@ -10,19 +10,26 @@ type SitemapEntry = {
 
 export function GET() {
   const origin = getIndexableOrigin();
-  const staticDate = "2026-12-07";
+  const staticDate = "2026-12-09";
 
   const routes: SitemapEntry[] = [
     { path: "/", lastmod: staticDate, changefreq: "weekly", priority: "1.0" },
-    { path: "/why-mutevault", lastmod: staticDate, changefreq: "monthly", priority: "0.9" },
-    { path: "/security", lastmod: staticDate, changefreq: "monthly", priority: "0.9" },
+    {
+      path: "/offline-password-manager",
+      lastmod: staticDate,
+      changefreq: "monthly",
+      priority: "0.95",
+    },
+    { path: "/why-mutevault", lastmod: "2026-12-07", changefreq: "monthly", priority: "0.9" },
+    { path: "/alternatives", lastmod: staticDate, changefreq: "monthly", priority: "0.9" },
+    { path: "/security", lastmod: "2026-12-07", changefreq: "monthly", priority: "0.9" },
     {
       path: "/guides/backup-and-transfer",
-      lastmod: staticDate,
+      lastmod: "2026-12-07",
       changefreq: "monthly",
       priority: "0.85",
     },
-    { path: "/faq", lastmod: staticDate, changefreq: "monthly", priority: "0.85" },
+    { path: "/faq", lastmod: "2026-12-07", changefreq: "monthly", priority: "0.85" },
     { path: "/blog", lastmod: staticDate, changefreq: "weekly", priority: "0.85" },
     ...blogPosts.map((post) => ({
       path: `/blog/${post.slug}`,

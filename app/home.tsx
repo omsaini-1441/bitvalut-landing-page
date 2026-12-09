@@ -13,21 +13,21 @@ const scrapeLine =
 const readingRoutes = [
   {
     serial: "DOC · 01",
-    href: "/why-mutevault",
-    title: "Why MuteVault",
-    summary: "Offline Android vault vs. typical cloud password managers.",
+    href: "/offline-password-manager",
+    title: "Offline password manager",
+    summary: "How phone-local custody works without cloud sync or internet permission.",
   },
   {
     serial: "DOC · 02",
-    href: "/security",
-    title: "Security & encryption",
-    summary: "No INTERNET permission, local vault, and optional AES-256-GCM key copy.",
+    href: "/alternatives",
+    title: "Compare alternatives",
+    summary: "MuteVault vs. KeePassDX, KeePass Offline, and cloud password managers.",
   },
   {
     serial: "DOC · 03",
-    href: "/guides/backup-and-transfer",
-    title: "Backup & phone transfer",
-    summary: "How .vault exports move over USB or Nearby Share with zero cloud sync.",
+    href: "/security",
+    title: "Security & encryption",
+    summary: "No INTERNET permission, local vault, and optional AES-256-GCM key copy.",
   },
   {
     serial: "DOC · 04",

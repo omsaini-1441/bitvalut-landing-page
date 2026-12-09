@@ -189,6 +189,60 @@ export const blogPosts: readonly BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "best-offline-password-manager-for-android-checklist",
+    serial: "DISPATCH · 05",
+    title: "How to Choose an Offline Password Manager for Android (5-Point Checklist)",
+    description:
+      "Comparing the best offline password managers for Android? Use this 5-point technical checklist—manifest permissions, local custody, backup format, recovery, and scope.",
+    publishedAt: "2026-12-09",
+    readingTime: "4 min read",
+    category: "Buyer Guide",
+    keywords: [
+      "best offline password manager for android",
+      "offline password manager checklist",
+      "password manager no internet permission",
+      "local password manager android",
+      "compare offline password managers",
+    ],
+    sections: [
+      {
+        heading: "1. Check whether android.permission.INTERNET is absent",
+        paragraphs: [
+          "Many apps market an offline mode while still declaring the INTERNET permission in AndroidManifest.xml. A genuine offline password manager—such as MuteVault or offline KeePass builds—omits the permission altogether so the OS prevents network requests by default.",
+        ],
+      },
+      {
+        heading: "2. Confirm no in-app account is required",
+        paragraphs: [
+          "If an app forces you to register an email address inside the vault before creating passwords, it is tied to a backend identity. Your phone vault should unlock purely with a local master password (plus optional device-only biometrics).",
+        ],
+      },
+      {
+        heading: "3. Inspect the backup and phone-migration format",
+        paragraphs: [
+          "Because there is no cloud sync, moving to a new phone depends on local backups. Check how exports work before committing your logins:",
+        ],
+        bullets: [
+          "MuteVault exports a single encrypted .vault file you copy via USB or Nearby Share.",
+          "KeePassDX / KeePass2Android Offline rely on the portable .kdbx database format.",
+          "Verify whether restoring overwrites or merges vaults—MuteVault intentionally replaces the vault on restore to avoid silent conflicts.",
+        ],
+      },
+      {
+        heading: "4. Check clipboard auto-clear and auto-lock timeouts",
+        paragraphs: [
+          "On Android, other apps can sometimes inspect recent clipboard contents depending on OS version. Prefer an offline vault that clears copied passwords automatically (MuteVault clears in roughly 20 seconds) and locks immediately when you switch away.",
+        ],
+      },
+      {
+        heading: "5. Match the feature scope to your actual workflow",
+        paragraphs: [
+          "If you want cross-platform desktop/iOS sync or OS-wide autofill, KeePassDX or a cloud manager fits better. If you want a dedicated, distraction-free Android vault with zero cloud exposure, local photos per login, and an optional AES-256-GCM website recovery-key copy, MuteVault is purpose-built for that role.",
+        ],
+      },
+    ],
+  },
 ] as const;
 
 export function getBlogPost(slug: string): BlogPost | undefined {
